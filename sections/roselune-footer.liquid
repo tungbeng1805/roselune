@@ -25,8 +25,8 @@
         {% if s.tagline != blank %}<p class="roselune-script">{{ s.tagline | escape }}</p>{% endif %}
         {% if s.story_heading != blank or s.description != blank %}
           <div class="roselune-footer-story-wrap">
-            {% if s.story_heading != blank %}<h2 class="roselune-footer-heading">{{ s.story_heading | escape }}</h2>{% endif %}
-            {% if s.description != blank %}<p class="roselune-footer-story">{{ s.description | escape }}</p>{% endif %}
+            {% if s.story_heading != blank %}<h2 class="roselune-footer-story-heading">{{ s.story_heading | escape }}</h2>{% endif %}
+            {% if s.description != blank %}<p class="roselune-footer-story">{{ s.description | escape | newline_to_br }}</p>{% endif %}
             {% if s.story_url != blank %}<a class="roselune-footer-story-link" href="{{ s.story_url | escape }}">{{ s.story_link_label | default: 'Read our story' | escape }} →</a>{% endif %}
           </div>
         {% endif %}
@@ -52,7 +52,7 @@
             {% elsif heading_key == 'about' %}
               <nav class="details-content" aria-label="{{ b.heading | escape }}">
                 <ul>
-                  <li><a href="{{ root_prefix }}pages/about">Brand Story</a></li>
+                  <li><a href="{{ root_prefix }}pages/about">Our Story</a></li>
                   <li><a href="{{ root_prefix }}pages/size-guide">Size Guide</a></li>
                   <li><a href="{{ root_prefix }}pages/contact">Contact Us</a></li>
                 </ul>
@@ -136,16 +136,23 @@
   .roselune-footer-brand, .roselune-footer-connect { display: grid; justify-items: start; gap: 12px; }
   .roselune-footer-brand .roselune-picture { max-width: 180px; }
   .roselune-footer-brand .roselune-brand-art { width: min(145px, 100%); }
-  .roselune-footer-story-wrap { display: grid; gap: 6px; max-width: 36ch; }
-  .roselune-footer-story { font-size: .88rem; line-height: 1.65; opacity: .9; }
+  .roselune-footer-story-wrap { display: grid; gap: 8px; max-width: 38ch; color: #b54865; }
+  .roselune-footer .roselune-footer-story-heading {
+    margin: 0; font-family: var(--roselune-font); font-style: italic; font-weight: 500;
+    font-size: 1.08rem; letter-spacing: .06em; line-height: 1.3; color: #b54865;
+  }
+  .roselune-footer .roselune-footer-story {
+    font-family: var(--roselune-font); font-style: italic; font-size: .92rem; line-height: 1.68; color: #b54865;
+  }
   .roselune-footer-story-link, .roselune-footer-account { font-size: .82rem; letter-spacing: .04em; text-decoration: underline; text-underline-offset: .25em; }
+  .roselune-footer-story-link { font-family: var(--roselune-font); font-style: italic; font-size: .88rem; color: #b54865; }
   .roselune-footer::before { display: none; }
   .roselune-footer::after { bottom: 0; top: auto; transform: rotate(180deg); }
   .roselune-footer-brand .roselune-wordmark { font-size: clamp(1.5rem, 2.5vw, 2.8rem); }
   .roselune-footer-brand .roselune-script { font-size: 1.25rem; }
   .roselune-footer-menu { display: block; border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
-  .roselune-footer-menu summary, .roselune-footer-heading { padding-block: 8px; font: inherit; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
-  .roselune-footer-heading { cursor: default; padding-block: 0; margin: 0; }
+  .roselune-footer-menu summary, .roselune-footer .roselune-footer-heading { padding-block: 8px; font: inherit; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; color: inherit; }
+  .roselune-footer .roselune-footer-heading { cursor: default; padding-block: 0; margin: 0; }
   .roselune-footer-menu a { display: inline-flex; align-items: center; min-height: 34px; font-size: .9rem; }
   .roselune-footer-socials { display: flex; flex-wrap: wrap; gap: 10px; }
   .roselune-social-btn {
@@ -216,13 +223,13 @@
       "type": "text",
       "id": "story_heading",
       "label": "Brand story heading",
-      "default": "Brand Story"
+      "default": "OUR STORY"
     },
     {
       "type": "textarea",
       "id": "description",
       "label": "Brand story / description",
-      "default": "Founded with a devotion to childhood wonder, ROSELUNE crafts heirloom-quality princess couture in silk, French tulle, and delicate hand-sewn florals — where little dreams bloom."
+      "default": "The World of ROSELUNE\nInspired by the beauty of roses and the magic of moonlight, ROSELUNE creates enchanting dresses for little dreamers and life's most precious moments.\n\nMore than a dress. A memory to treasure forever."
     },
     {
       "type": "url",

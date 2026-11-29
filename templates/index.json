@@ -456,7 +456,7 @@
     "roselune-feedback": {
       "type": "roselune-testimonials",
       "settings": {
-        "heading": "CUSTOMER FEEDBACK",
+        "heading": "CUSTOMER'S STORIES",
         "display": "grid",
         "columns": 3,
         "tablet_columns": 3,

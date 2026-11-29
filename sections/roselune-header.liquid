@@ -128,9 +128,17 @@
     .roselune-nav ul { list-style: none; margin: 0; padding: 0; }
     .roselune-nav > ul { display: flex; justify-content: center; flex-wrap: wrap; column-gap: clamp(8px, 2vw, 44px); padding-inline: 24px; }
     .roselune-nav > ul > li { display: flex; align-items: center; position: relative; max-width: 100%; }
-    .roselune-nav a, .roselune-nav summary { display: flex; align-items: center; min-height: 44px; text-decoration: none; color: inherit; }
-    .roselune-nav > ul > li > a { font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; }
-    .roselune-nav a:hover, .roselune-nav [aria-current] { text-decoration: underline; text-underline-offset: .35em; }
+    .roselune-nav a, .roselune-nav summary { display: flex; align-items: center; min-height: 44px; text-decoration: none !important; color: inherit; }
+    .roselune-nav > ul > li > a { position: relative; font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; }
+    .roselune-nav > ul > li > a::after {
+      content: ''; position: absolute; left: 0; bottom: 9px; width: 0; height: 1px;
+      background: currentColor; transition: width .3s cubic-bezier(.25, .8, .25, 1); pointer-events: none;
+    }
+    .roselune-nav > ul > li > a:is(:hover, :focus-visible)::after { width: 100%; }
+    .roselune-nav .roselune-dropdown a:is(:hover, :focus-visible) { opacity: .72; }
+    @media (prefers-reduced-motion: reduce) {
+      .roselune-nav > ul > li > a::after { transition: none; }
+    }
     .roselune-nav summary { cursor: pointer; padding-inline: 8px; list-style: none; }
     .roselune-nav .roselune-dropdown { position: absolute; z-index: 3; inset-inline-start: 0; top: 100%; min-width: min(220px, 35vw); max-height: 60vh; overflow: auto; padding: 12px 20px; box-shadow: 0 8px 20px #30131919; background: var(--roselune-bg); color: var(--roselune-ink); }
     .roselune-mast--split { column-gap: clamp(8px, 2vw, 40px); }
@@ -152,8 +160,8 @@
     .roselune-mast--left .roselune-search-end { display: block; }
     .roselune-mast--left .roselune-region form { inset-inline: auto 0; }
     .roselune-mast--left .roselune-header-tagline { grid-column: auto; justify-content: flex-end; text-align: right; padding: 0; font-size: clamp(.88rem, 1.15vw, 1.15rem); white-space: nowrap; gap: 10px; }
-    .roselune-mast--left .roselune-header-tagline::before { width: 1.6em; }
-    .roselune-mast--left .roselune-header-tagline::after { display: none; }
+    .roselune-mast--left .roselune-header-tagline::before,
+    .roselune-mast--left .roselune-header-tagline::after { width: 1.6em; }
     .roselune-nav li:last-child .roselune-dropdown { inset-inline: auto 0; }
     .roselune-dropdown ul { padding-inline-start: 14px; border-inline-start: 1px solid var(--roselune-rule); }
   }
