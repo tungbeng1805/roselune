@@ -41,8 +41,13 @@
   }
   .roselune-showcase--circle .roselune-product-media > a { inset: 6px; border-radius: 50%; }
   .roselune-boutique-info { text-align: center; padding-top: 10px; display: grid; gap: 4px; justify-items: center; }
-  .roselune-boutique-title { font-family: var(--roselune-font); font-size: .88rem; color: var(--roselune-heading); text-decoration: none; letter-spacing: .02em; }
-  .roselune-boutique-title:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .roselune-boutique-title { position: relative; display: inline-block; font-family: var(--roselune-font, 'Inter', sans-serif); font-style: italic; font-size: .88rem; color: var(--roselune-heading); text-decoration: none; letter-spacing: .02em; }
+  .roselune-boutique-title::after {
+    content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
+    background: currentColor; transition: width .3s cubic-bezier(.25, .8, .25, 1); pointer-events: none;
+  }
+  .roselune-boutique-title:is(:hover, :focus-visible)::after { width: 100%; }
+  @media (prefers-reduced-motion: reduce) { .roselune-boutique-title::after { transition: none; } }
   .roselune-boutique-price { font-size: .82rem; color: var(--roselune-ink); opacity: .88; letter-spacing: .04em; }
   .roselune-boutique-swatches { display: flex; justify-content: center; gap: 6px; margin-top: 3px; }
   .roselune-boutique-swatch { width: 10px; height: 10px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--roselune-heading) 25%, transparent); }

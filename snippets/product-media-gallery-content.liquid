@@ -508,14 +508,44 @@
     %}
 
     {% if media_presentation == 'grid' %}
-      <ul
-        class="media-gallery__grid list-unstyled"
-        data-testid="media-gallery-grid"
-      >
-        {% for media in sorted_media %}
-          <li
-            ref="media[]"
-            class="{{ product_media_container_class }} product-media-container--{{ media.media_type }} {% unless block_settings.aspect_ratio == 'adapt' %}product-media-container--force-aspect{% endunless %}"
+      {% assign show_grid_thumbs = false %}
+      {% if block_settings.media_columns == 'one' and sorted_media.size > 1 %}
+        {% assign show_grid_thumbs = true %}
+      {% endif %}
+      <div class="media-gallery__grid-layout{% if show_grid_thumbs %} media-gallery__grid-layout--with-thumbs{% endif %}">
+        {% if show_grid_thumbs %}
+          <div class="media-gallery__grid-thumbs" role="list" aria-label="Product media thumbnails">
+            {% for media in sorted_media %}
+              <button
+                type="button"
+                class="button button-unstyled media-gallery__grid-thumb"
+                data-media-index="{{ forloop.index0 }}"
+                aria-label="View media {{ forloop.index }}"
+                {% if forloop.first %}aria-current="true"{% endif %}
+                style="--thumbnail-radius: {{ block_settings.thumbnail_radius | default: 8 }}px; --thumbnail-width: {{ block_settings.thumbnail_width | default: 64 }}px;"
+              >
+                {{
+                  media.preview_image
+                  | image_url: width: 240
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '120, 180, 240',
+                    sizes: '64px',
+                    alt: media.alt | default: selected_product.title | escape
+                }}
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <ul
+          class="media-gallery__grid list-unstyled"
+          data-testid="media-gallery-grid"
+        >
+          {% for media in sorted_media %}
+            <li
+              ref="media[]"
+              data-media-index="{{ forloop.index0 }}"
+              class="{{ product_media_container_class }} product-media-container--{{ media.media_type }} {% unless block_settings.aspect_ratio == 'adapt' %}product-media-container--force-aspect{% endunless %}"
             style="{% if block_settings.aspect_ratio == 'adapt' %} --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};{% endif %} --media-radius: {{ block_settings.media_radius }}px;"
             {% if settings.transition_to_main_product and forloop.first %}
               data-view-transition-type="product-image-transition"
@@ -551,7 +581,8 @@
             {% endif %}
           </li>
         {% endfor %}
-      </ul>
+        </ul>
+      </div>
     {% endif %}
 
     {%- if block_settings.zoom -%}
@@ -1137,4 +1168,147 @@
   slideshow-slide.product-media-container--tallest {
     content-visibility: visible;
   }
+
+  .media-gallery__grid-thumbs {
+    display: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .media-gallery__grid-layout--with-thumbs {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: clamp(12px, 1.5vw, 20px);
+      align-items: start;
+    }
+
+    .media-gallery__grid-layout--with-thumbs .media-gallery__grid-thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: sticky;
+      top: calc(var(--header-height, 80px) + 16px);
+      max-height: calc(100vh - var(--header-height, 80px) - 32px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 2px;
+    }
+
+    .media-gallery__grid-layout--with-thumbs .media-gallery__grid-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .media-gallery__grid-thumb {
+      width: clamp(48px, 4.5vw, var(--thumbnail-width, 64px));
+      aspect-ratio: 1 / 1;
+      border-radius: var(--thumbnail-radius, 8px);
+      overflow: hidden;
+      padding: 0;
+      border: 1.5px solid transparent;
+      opacity: 0.62;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #faf4f2;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .media-gallery__grid-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-gallery__grid-thumb:hover,
+    .media-gallery__grid-thumb:focus-visible {
+      opacity: 0.95;
+    }
+
+    .media-gallery__grid-thumb[aria-current='true'] {
+      opacity: 1;
+      border-color: #60383b;
+    }
+
+    .media-gallery__grid-layout--with-thumbs .media-gallery__grid > li {
+      scroll-margin-top: calc(var(--header-height, 80px) + 16px);
+    }
+  }
 {% endstylesheet %}
+
+<script>
+  (function () {
+    function initGridThumbs() {
+      document.querySelectorAll('.media-gallery__grid-layout--with-thumbs').forEach(function (layout) {
+        if (layout.dataset.gridThumbsInit === 'true') return;
+        layout.dataset.gridThumbsInit = 'true';
+
+        const thumbsContainer = layout.querySelector('.media-gallery__grid-thumbs');
+        const thumbs = Array.from(layout.querySelectorAll('.media-gallery__grid-thumb'));
+        const items = Array.from(layout.querySelectorAll('.media-gallery__grid > li[data-media-index]'));
+        if (!thumbs.length || !items.length) return;
+
+        function setActive(index) {
+          thumbs.forEach(function (btn) {
+            const isMatch = btn.dataset.mediaIndex === String(index);
+            if (isMatch) {
+              btn.setAttribute('aria-current', 'true');
+              if (thumbsContainer && thumbsContainer.scrollHeight > thumbsContainer.clientHeight) {
+                const top = btn.offsetTop;
+                const bottom = top + btn.offsetHeight;
+                if (top < thumbsContainer.scrollTop) {
+                  thumbsContainer.scrollTop = top - 4;
+                } else if (bottom > thumbsContainer.scrollTop + thumbsContainer.clientHeight) {
+                  thumbsContainer.scrollTop = bottom - thumbsContainer.clientHeight + 4;
+                }
+              }
+            } else {
+              btn.removeAttribute('aria-current');
+            }
+          });
+        }
+
+        thumbs.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const index = btn.dataset.mediaIndex;
+            const target = items.find(function (li) {
+              return li.dataset.mediaIndex === index;
+            });
+            if (!target) return;
+            setActive(index);
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            target.scrollIntoView({
+              behavior: reduced ? 'auto' : 'smooth',
+              block: 'start'
+            });
+          });
+        });
+
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            function (entries) {
+              let best = null;
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {
+                  best = entry;
+                }
+              });
+              if (best) {
+                setActive(best.target.dataset.mediaIndex);
+              }
+            },
+            { threshold: [0.35, 0.65] }
+          );
+          items.forEach(function (item) {
+            observer.observe(item);
+          });
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initGridThumbs);
+    } else {
+      initGridThumbs();
+    }
+    document.addEventListener('shopify:section:load', initGridThumbs);
+  })();
+</script>

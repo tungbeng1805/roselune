@@ -10,7 +10,7 @@
   margin-inline: auto;
 }
 .template-collection #MainContent > .shopify-section:first-child h1 {
-  font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+  font-family: var(--font-heading--family, 'Inter', sans-serif);
   color: #752b36;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -38,7 +38,8 @@
 }
 .template-collection .product-card .product-title,
 .template-collection .product-card h3 {
-  font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+  font-family: var(--roselune-font, 'Inter', sans-serif);
+  font-style: italic;
   color: #543338;
 }
 
@@ -57,7 +58,8 @@
   border-radius: 8px !important;
 }
 .template-product .product-details h1 {
-  font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+  font-family: var(--roselune-font, 'Inter', sans-serif);
+  font-style: italic;
   color: #752b36;
 }
 .template-product .variant-option__button-label,
@@ -85,7 +87,7 @@
 }
 .template-cart .cart-title h1,
 .cart-drawer__heading {
-  font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+  font-family: var(--font-heading--family, 'Inter', sans-serif);
   color: #752b36;
   letter-spacing: 0.06em;
 }
@@ -119,7 +121,7 @@
   padding: 9px 24px;
   border: 1px solid rgba(117, 43, 54, 0.35);
   border-radius: 999px;
-  font-family: var(--roselune-font, Georgia, serif);
+  font-family: var(--roselune-font, 'Inter', sans-serif);
   font-size: 0.76rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -179,7 +181,7 @@
   gap: 10px;
   text-decoration: none;
   color: #752b36;
-  font-family: var(--roselune-font, 'Playfair Display', Georgia, serif);
+  font-family: var(--roselune-font, 'Inter', sans-serif);
   font-size: 0.95rem;
   letter-spacing: 0.18em;
 }
@@ -210,7 +212,7 @@
   gap: 0 !important;
 }
 .roselune-mobile-menu .menu-drawer__menu-item {
-  font-family: var(--roselune-font, 'Playfair Display', Georgia, serif);
+  font-family: var(--roselune-font, 'Inter', sans-serif);
   font-size: 1.15rem;
   letter-spacing: 0.03em;
   color: #752b36 !important;
@@ -267,7 +269,7 @@
   color: #9c7278;
 }
 .roselune-drawer-feature-title {
-  font-family: var(--roselune-font, 'Playfair Display', Georgia, serif);
+  font-family: var(--roselune-font, 'Inter', sans-serif);
   font-size: 0.95rem;
   color: #752b36;
 }
@@ -302,7 +304,7 @@
 }
 .roselune-drawer-note {
   text-align: center;
-  font-family: var(--roselune-font, 'Playfair Display', Georgia, serif);
+  font-family: var(--roselune-font, 'Inter', sans-serif);
   font-style: italic;
   font-size: 0.75rem;
   color: #9c7278;
@@ -311,7 +313,7 @@
   background: #fcf8f5 !important;
 }
 .roselune-mobile-menu .menu-drawer__title {
-  font-family: var(--roselune-font, 'Playfair Display', Georgia, serif);
+  font-family: var(--roselune-font, 'Inter', sans-serif);
   color: #752b36;
   letter-spacing: 0.06em;
 }
