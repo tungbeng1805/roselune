@@ -143,6 +143,79 @@
     },
     {
       "type": "header",
+      "content": "Size guide"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_size_guide",
+      "label": "Show size guide",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "size_guide_option_name",
+      "label": "Target option name",
+      "default": "Size",
+      "info": "Option label where the Size guide link appears (e.g. Size)",
+      "visible_if": "{{ block.settings.enable_size_guide }}"
+    },
+    {
+      "type": "text",
+      "id": "size_guide_label",
+      "label": "Button label",
+      "default": "Size guide",
+      "visible_if": "{{ block.settings.enable_size_guide }}"
+    },
+    {
+      "type": "text",
+      "id": "size_guide_title",
+      "label": "Popup title",
+      "default": "Size Guide",
+      "visible_if": "{{ block.settings.enable_size_guide }}"
+    },
+    {
+      "type": "select",
+      "id": "size_guide_type",
+      "label": "Content type",
+      "options": [
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "html",
+          "label": "Custom HTML / CSS"
+        },
+        {
+          "value": "both",
+          "label": "Image & Custom HTML / CSS"
+        }
+      ],
+      "default": "image",
+      "visible_if": "{{ block.settings.enable_size_guide }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "size_guide_image",
+      "label": "Size guide image",
+      "visible_if": "{{ block.settings.enable_size_guide and block.settings.size_guide_type != 'html' }}"
+    },
+    {
+      "type": "liquid",
+      "id": "size_guide_html",
+      "label": "Custom HTML",
+      "info": "Enter custom HTML for the size guide table or content.",
+      "visible_if": "{{ block.settings.enable_size_guide and block.settings.size_guide_type != 'image' }}"
+    },
+    {
+      "type": "textarea",
+      "id": "size_guide_css",
+      "label": "Custom CSS",
+      "info": "Optional CSS styles for your custom HTML.",
+      "visible_if": "{{ block.settings.enable_size_guide and block.settings.size_guide_type != 'image' }}"
+    },
+    {
+      "type": "header",
       "content": "t:content.padding"
     },
     {
