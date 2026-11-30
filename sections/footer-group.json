@@ -34,14 +34,14 @@
             "background_media": "none",
             "video_position": "cover",
             "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
             "toggle_overlay": false,
             "overlay_color": "#00000026",
             "overlay_style": "solid",
             "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
             "open_in_new_tab": false,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -134,6 +134,7 @@
         "group_H6VpwJ",
         "email_signup_crihX7"
       ],
+      "disabled": true,
       "name": "t:names.footer",
       "settings": {
         "section_width": "page-width",
@@ -141,8 +142,7 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 30,
         "padding-block-end": 30
-      },
-      "disabled": true
+      }
     },
     "footer_utilities_jLGE8U": {
       "type": "footer-utilities",
@@ -181,30 +181,20 @@
         "footer_policy_list_VCdnpa",
         "social_links_Ew63Kq"
       ],
+      "disabled": true,
       "name": "t:names.utilities",
       "settings": {
         "section_width": "page-width",
         "gap": 24,
+        "background_color": "{{ settings.color_palette.background }}",
         "divider_thickness": 1,
         "divider_color": "{{ settings.color_palette.color2 }}",
-        "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 20,
         "padding-block-end": 48
-      },
-      "disabled": true
+      }
     },
     "roselune-footer": {
       "type": "roselune-footer",
-      "settings": {
-        "use_roses": true,
-        "background": "#fcf4ef",
-        "text_color": "#581e25",
-        "heading_color": "#581e25",
-        "descriptor": "",
-        "tagline": "",
-        "padding": 28,
-        "mobile_padding": 22
-      },
       "blocks": {
         "roselune-shop": {
           "type": "roselune-menu",
@@ -229,7 +219,21 @@
         "roselune-shop",
         "roselune-about",
         "roselune-care"
-      ]
+      ],
+      "settings": {
+        "descriptor": "",
+        "tagline": "",
+        "description": "Founded with a devotion to childhood wonder, ROSELUNE crafts heirloom-quality princess couture in silk, French tulle, and delicate hand-sewn florals — where little dreams bloom.",
+        "social_heading": "Connect",
+        "footer_signup": true,
+        "subscribe_label": "Subscribe",
+        "use_roses": true,
+        "background": "#fcf4ef",
+        "text_color": "#581e25",
+        "heading_color": "#581e25",
+        "padding": 36,
+        "mobile_padding": 24
+      }
     }
   },
   "order": [

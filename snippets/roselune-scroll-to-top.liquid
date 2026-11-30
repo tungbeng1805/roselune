@@ -1,0 +1,222 @@
+{% comment %}
+  ROSELUNE Scroll to Top Button
+{% endcomment %}
+<button
+  type="button"
+  id="RoseluneScrollToTop"
+  class="roselune-scroll-top"
+  aria-label="Scroll to top"
+  hidden
+>
+  <svg class="roselune-scroll-top__ring" viewBox="0 0 44 44" aria-hidden="true">
+    <circle class="roselune-scroll-top__track" cx="22" cy="22" r="20" />
+    <circle class="roselune-scroll-top__progress" cx="22" cy="22" r="20" />
+  </svg>
+  <svg class="roselune-scroll-top__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5" />
+    <path d="m5 12 7-7 7 7" />
+  </svg>
+</button>
+
+<style>
+  .roselune-scroll-top {
+    position: fixed;
+    right: clamp(16px, 2.5vw, 32px);
+    bottom: clamp(16px, 2.5vw, 32px);
+    z-index: 20;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 999px;
+    border: 0;
+    background: #fcf4ef;
+    color: #581e25;
+    box-shadow: 0 6px 18px rgba(48, 19, 25, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(16px) scale(0.86);
+    pointer-events: none;
+    transition:
+      opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .roselune-scroll-top[hidden] {
+    display: none;
+  }
+
+  .roselune-scroll-top.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .roselune-scroll-top__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    pointer-events: none;
+  }
+
+  .roselune-scroll-top__track,
+  .roselune-scroll-top__progress {
+    fill: none;
+    stroke-width: 1.75;
+  }
+
+  .roselune-scroll-top__track {
+    stroke: rgba(214, 181, 140, 0.45);
+  }
+
+  .roselune-scroll-top__progress {
+    stroke: #8e4152;
+    stroke-linecap: round;
+    stroke-dasharray: 125.66;
+    stroke-dashoffset: 125.66;
+    transition: stroke-dashoffset 0.12s linear, stroke 0.25s ease;
+  }
+
+  .roselune-scroll-top__arrow {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .roselune-scroll-top:hover,
+  .roselune-scroll-top:focus-visible {
+    background: #60383b;
+    color: #fcf8f3;
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 12px 26px rgba(48, 19, 25, 0.22), 0 0 0 4px rgba(214, 181, 140, 0.24);
+  }
+
+  .roselune-scroll-top:hover .roselune-scroll-top__progress,
+  .roselune-scroll-top:focus-visible .roselune-scroll-top__progress {
+    stroke: #d6b58c;
+  }
+
+  .roselune-scroll-top:hover .roselune-scroll-top__arrow {
+    animation: roselune-arrow-float 1.1s ease-in-out infinite;
+  }
+
+  .roselune-scroll-top:active {
+    transform: translateY(-1px) scale(0.94);
+    box-shadow: 0 4px 12px rgba(48, 19, 25, 0.18);
+  }
+
+  .roselune-scroll-top:focus-visible {
+    outline: 2px solid #d6b58c;
+    outline-offset: 3px;
+  }
+
+  @keyframes roselune-arrow-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+
+  @media (max-width: 749px) {
+    .roselune-scroll-top {
+      display: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .roselune-scroll-top,
+    .roselune-scroll-top__progress,
+    .roselune-scroll-top__arrow {
+      transition: none;
+    }
+    .roselune-scroll-top:hover .roselune-scroll-top__arrow {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const btn = document.getElementById('RoseluneScrollToTop');
+    if (!btn) return;
+
+    const pageWrapper = document.querySelector('.page-wrapper');
+    const progressCircle = btn.querySelector('.roselune-scroll-top__progress');
+    const circumference = 2 * Math.PI * 20;
+    const threshold = 360;
+    let hideTimer = null;
+
+    function getScrollMetrics() {
+      const useWrapper = pageWrapper && pageWrapper.scrollHeight > pageWrapper.clientHeight && window.innerWidth >= 990;
+      if (useWrapper) {
+        return {
+          top: pageWrapper.scrollTop,
+          max: Math.max(pageWrapper.scrollHeight - pageWrapper.clientHeight, 1)
+        };
+      }
+      const doc = document.documentElement;
+      return {
+        top: window.scrollY || doc.scrollTop || 0,
+        max: Math.max(doc.scrollHeight - window.innerHeight, 1)
+      };
+    }
+
+    function updateState() {
+      if (window.innerWidth < 750) {
+        btn.classList.remove('is-visible');
+        btn.hidden = true;
+        return;
+      }
+
+      const { top, max } = getScrollMetrics();
+
+      if (progressCircle) {
+        const ratio = Math.min(Math.max(top / max, 0), 1);
+        progressCircle.style.strokeDashoffset = String(circumference * (1 - ratio));
+      }
+
+      if (top > threshold) {
+        clearTimeout(hideTimer);
+        btn.hidden = false;
+        window.requestAnimationFrame(function () {
+          btn.classList.add('is-visible');
+        });
+      } else {
+        btn.classList.remove('is-visible');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () {
+          if (!btn.classList.contains('is-visible')) {
+            btn.hidden = true;
+          }
+        }, 320);
+      }
+    }
+
+    btn.addEventListener('click', function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const behavior = reducedMotion ? 'auto' : 'smooth';
+      if (pageWrapper && pageWrapper.scrollTop > 0) {
+        pageWrapper.scrollTo({ top: 0, behavior: behavior });
+      }
+      if (window.scrollY > 0 || document.documentElement.scrollTop > 0) {
+        window.scrollTo({ top: 0, behavior: behavior });
+      }
+    });
+
+    window.addEventListener('scroll', updateState, { passive: true });
+    window.addEventListener('resize', updateState, { passive: true });
+    if (pageWrapper) {
+      pageWrapper.addEventListener('scroll', updateState, { passive: true });
+    }
+    updateState();
+  })();
+</script>
