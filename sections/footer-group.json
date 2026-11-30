@@ -195,6 +195,28 @@
     },
     "roselune-footer": {
       "type": "roselune-footer",
+      "settings": {
+        "use_roses": true,
+        "background": "#fcf4ef",
+        "text_color": "#581e25",
+        "heading_color": "#581e25",
+        "descriptor": "",
+        "tagline": "",
+        "story_heading": "OUR STORY",
+        "description": "The World of ROSELUNE\nInspired by the beauty of roses and the magic of moonlight, ROSELUNE creates enchanting dresses for little dreamers and life's most precious moments.\n\nMore than a dress. A memory to treasure forever.",
+        "story_url": "/pages/about",
+        "story_link_label": "Read our story",
+        "social_heading": "Connect",
+        "instagram_url": "https://www.instagram.com/",
+        "facebook_url": "https://www.facebook.com/",
+        "tiktok_url": "https://www.tiktok.com/",
+        "footer_signup": true,
+        "subscribe_label": "Subscribe",
+        "show_account_link": true,
+        "account_label": "Sign in / Create account",
+        "padding": 36,
+        "mobile_padding": 24
+      },
       "blocks": {
         "roselune-shop": {
           "type": "roselune-menu",
