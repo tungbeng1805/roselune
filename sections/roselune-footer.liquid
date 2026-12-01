@@ -7,10 +7,6 @@
   unless root_prefix == '/'
     assign root_prefix = root_prefix | append: '/' | replace: '//', '/'
   endunless
-  assign has_social_urls = false
-  if s.instagram_url != blank or s.facebook_url != blank or s.tiktok_url != blank or s.youtube_url != blank
-    assign has_social_urls = true
-  endif
 %}
 <div class="roselune-section roselune-footer roselune-flower-corners">
   <div class="roselune-inner">
@@ -72,44 +68,6 @@
         {% endcapture %}
         {% render 'accordion-custom-component', children: column, class: 'roselune-footer-menu', disable_on_desktop: true, open_by_default_on_desktop: true %}
       {% endfor %}
-      {% if s.social_menu.links != blank or has_social_urls or s.footer_signup or shop.customer_accounts_enabled %}
-        <div class="roselune-footer-connect">
-          {% if s.social_heading != blank %}<h2 class="roselune-footer-heading">{{ s.social_heading | escape }}</h2>{% endif %}
-          {% if has_social_urls %}
-            <div class="roselune-footer-socials">
-              {% if s.instagram_url != blank %}
-                <a class="roselune-social-btn" href="{{ s.instagram_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                  <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'instagram' %}</svg>
-                </a>
-              {% endif %}
-              {% if s.facebook_url != blank %}
-                <a class="roselune-social-btn" href="{{ s.facebook_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                  <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'facebook' %}</svg>
-                </a>
-              {% endif %}
-              {% if s.tiktok_url != blank %}
-                <a class="roselune-social-btn" href="{{ s.tiktok_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                  <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'tiktok' %}</svg>
-                </a>
-              {% endif %}
-              {% if s.youtube_url != blank %}
-                <a class="roselune-social-btn" href="{{ s.youtube_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                  <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">{% render 'icon', icon: 'youtube' %}</svg>
-                </a>
-              {% endif %}
-            </div>
-          {% endif %}
-          {% if s.social_menu.links != blank %}
-            <div class="roselune-footer-social-links">
-              {% for link in s.social_menu.links %}<a href="{{ link.url | escape }}">{{ link.title | escape }}</a>{% endfor %}
-            </div>
-          {% endif %}
-          {% if s.footer_signup %}{% render 'roselune-signup', label: s.subscribe_label %}{% endif %}
-          {% if shop.customer_accounts_enabled and s.show_account_link %}
-            <a class="roselune-footer-account" href="{{ routes.account_url }}">{{ s.account_label | default: 'Sign in / Create account' | escape }} →</a>
-          {% endif %}
-        </div>
-      {% endif %}
     </div>
     <div class="roselune-footer-base">
       <small>&copy; {{ 'now' | date: '%Y' }} {{ s.copyright | default: brand | escape }}</small>
@@ -132,21 +90,21 @@
   .roselune-footer-columns > * { min-width: 0; }
   .roselune-footer :is(ul, li) { padding: 0; margin: 0; list-style: none; }
   .roselune-footer a { text-decoration: none; color: inherit; }
-  .roselune-footer :is(.roselune-footer-menu a, .roselune-footer-story-link, .roselune-footer-account, .roselune-footer-social-links a, .roselune-footer-base a) {
+  .roselune-footer :is(.roselune-footer-menu a, .roselune-footer-story-link, .roselune-footer-base a) {
     position: relative;
   }
-  .roselune-footer :is(.roselune-footer-menu a, .roselune-footer-story-link, .roselune-footer-account, .roselune-footer-social-links a, .roselune-footer-base a)::after {
+  .roselune-footer :is(.roselune-footer-menu a, .roselune-footer-story-link, .roselune-footer-base a)::after {
     content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 1px;
     background: currentColor; transition: width .3s cubic-bezier(.25, .8, .25, 1); pointer-events: none;
   }
   .roselune-footer .roselune-footer-menu a::after { bottom: 5px; }
-  .roselune-footer :is(.roselune-footer-menu a, .roselune-footer-story-link, .roselune-footer-account, .roselune-footer-social-links a, .roselune-footer-base a):is(:hover, :focus-visible)::after {
+  .roselune-footer :is(.roselune-footer-menu a, .roselune-footer-story-link, .roselune-footer-base a):is(:hover, :focus-visible)::after {
     width: 100%;
   }
   @media (prefers-reduced-motion: reduce) {
-    .roselune-footer :is(.roselune-footer-menu a, .roselune-footer-story-link, .roselune-footer-account, .roselune-footer-social-links a, .roselune-footer-base a)::after { transition: none; }
+    .roselune-footer :is(.roselune-footer-menu a, .roselune-footer-story-link, .roselune-footer-base a)::after { transition: none; }
   }
-  .roselune-footer-brand, .roselune-footer-connect { display: grid; justify-items: start; gap: 12px; }
+  .roselune-footer-brand { display: grid; justify-items: start; gap: 12px; }
   .roselune-footer-brand .roselune-picture { max-width: 180px; }
   .roselune-footer-brand .roselune-brand-art { width: min(145px, 100%); }
   .roselune-footer-story-wrap { display: grid; gap: 8px; max-width: 38ch; color: #b54865; }
@@ -164,32 +122,14 @@
   .roselune-footer-brand .roselune-wordmark { font-size: clamp(1.5rem, 2.5vw, 2.8rem); }
   .roselune-footer-brand .roselune-script { font-size: 1.25rem; }
   .roselune-footer-menu { display: block; border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
-  .roselune-footer-menu summary, .roselune-footer .roselune-footer-heading { padding-block: 8px; font: inherit; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; color: inherit; }
-  .roselune-footer .roselune-footer-heading { cursor: default; padding-block: 0; margin: 0; }
+  .roselune-footer-menu summary { padding-block: 8px; font: inherit; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; color: inherit; }
   .roselune-footer-menu a { display: inline-flex; align-items: center; min-height: 34px; font-size: .9rem; }
-  .roselune-footer-socials { display: flex; flex-wrap: wrap; gap: 10px; }
-  .roselune-social-btn {
-    width: 38px; height: 38px; border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center;
-    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-    background: rgba(255, 255, 255, 0.55); transition: background-color .2s ease, border-color .2s ease;
-  }
-  .roselune-social-btn:hover { background: #ffffff; border-color: currentColor; text-decoration: none; }
-  .roselune-footer-social-links { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: .88rem; }
-  .roselune-footer .roselune-signup { max-width: 24rem; }
-  .roselune-footer .roselune-signup-fields input {
-    min-height: 42px; background: rgba(255, 255, 255, 0.72);
-    border: 1px solid color-mix(in srgb, currentColor 26%, transparent); border-radius: 4px; font-size: .88rem;
-  }
-  .roselune-footer .roselune-signup-fields button { min-height: 42px; padding-inline: 18px; border-radius: 4px; }
   .roselune-footer-base { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); margin-top: 32px; padding-top: 20px; font-size: .85rem; }
   .roselune-payments { display: flex; flex-wrap: wrap; gap: 6px; }
   .roselune-payments svg { width: 38px; height: 24px; }
   @media (min-width: 750px) {
-    .roselune-footer-columns { display: flex; flex-wrap: wrap; gap: clamp(24px, 3vw, 52px); align-items: start; }
-    .roselune-footer-brand { flex: 1.4 1 230px; }
-    .roselune-footer-menu { flex: 0.8 1 130px; border: 0; }
-    .roselune-footer-connect { flex: 1.35 1 250px; }
+    .roselune-footer-columns { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 52px); }
+    .roselune-footer-menu { border: 0; }
     .roselune-footer-menu summary { list-style: none; cursor: default; padding-block: 0 8px; }
     .roselune-payments { margin-inline-start: auto; }
   }
@@ -260,65 +200,6 @@
       "id": "heading_font",
       "label": "Heading font",
       "default": "playfair_display_n4"
-    },
-    {
-      "type": "header",
-      "content": "Social and newsletter"
-    },
-    {
-      "type": "link_list",
-      "id": "social_menu",
-      "label": "Social links menu"
-    },
-    {
-      "type": "text",
-      "id": "social_heading",
-      "label": "Social heading",
-      "default": "Connect"
-    },
-    {
-      "type": "url",
-      "id": "instagram_url",
-      "label": "Instagram URL"
-    },
-    {
-      "type": "url",
-      "id": "facebook_url",
-      "label": "Facebook URL"
-    },
-    {
-      "type": "url",
-      "id": "tiktok_url",
-      "label": "TikTok URL"
-    },
-    {
-      "type": "url",
-      "id": "youtube_url",
-      "label": "YouTube URL"
-    },
-    {
-      "type": "checkbox",
-      "id": "footer_signup",
-      "label": "Show newsletter form",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "subscribe_label",
-      "label": "Subscribe label",
-      "default": "Subscribe"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_account_link",
-      "label": "Show account link",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "account_label",
-      "label": "Account link label",
-      "default": "Sign in / Create account"
     },
     {
       "type": "header",

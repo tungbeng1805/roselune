@@ -1,0 +1,300 @@
+{% assign s = section.settings %}
+{% render 'roselune-section-style' %}
+<div{% if s.heading != blank %} id="{{ s.heading | handleize }}"{% endif %} class="roselune-section roselune-ig-shop">
+  {% if s.kicker != blank or s.heading != blank %}
+    <div class="roselune-ig-shop__header">
+      {% if s.kicker != blank %}<span class="roselune-kicker">{{ s.kicker | escape }}</span>{% endif %}
+      {% if s.heading != blank %}<h2>{{ s.heading | escape }}</h2>{% endif %}
+    </div>
+  {% endif %}
+
+  <div class="roselune-ig-shop__grid" style="--ig-cols: {{ s.columns | default: 5 }};">
+    {% for block in section.blocks %}
+      {% assign b = block.settings %}
+      {% assign look = b.lookbook_image %}
+      {% if look == 'none' %}{% assign look = nil %}{% endif %}
+      {% assign tile_url = b.link | default: b.product.url %}
+      <div class="roselune-ig-shop__item" {{ block.shopify_attributes }}>
+        {% if tile_url != blank %}
+          <a class="roselune-ig-shop__link" href="{{ tile_url | escape }}" aria-label="{{ b.alt | default: b.product.title | default: s.heading | escape }}">
+        {% else %}
+          <div class="roselune-ig-shop__link">
+        {% endif %}
+          <div class="roselune-ig-shop__media">
+            {% if b.image %}
+              {% render 'roselune-picture', image: b.image, sizes: '(max-width: 749px) 50vw, 20vw', max_width: 900, alt: b.alt %}
+            {% elsif look != blank %}
+              {% liquid
+                case look
+                  when 'garden' or 'royal' or 'mother'
+                    assign look_file = 'roselune-' | append: look | append: '.webp'
+                  when 'princess-1' or 'princess-2' or 'princess-3' or 'princess-4'
+                    assign look_file = 'roselune-' | append: look | append: '.jpg'
+                  else
+                    assign look_file = 'roselune-look-' | append: look | append: '.webp'
+                endcase
+              %}
+              <img src="{{ look_file | asset_url }}" width="600" height="600" loading="lazy" alt="{{ b.alt | escape }}">
+            {% else %}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'roselune-placeholder' }}
+            {% endif %}
+          </div>
+          <span class="roselune-ig-shop__overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            {% if b.caption != blank %}
+              <span>{{ b.caption | escape }}</span>
+            {% elsif b.product != blank %}
+              <span>{{ b.product.title | escape }}</span>
+            {% endif %}
+          </span>
+        {% if tile_url != blank %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .roselune-ig-shop {
+    padding-top: var(--roselune-pad-mobile);
+    padding-bottom: 0;
+  }
+  .roselune-ig-shop__header {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    text-align: center;
+    padding-inline: clamp(16px, 4vw, 76px);
+    margin-bottom: clamp(24px, 3.2vw, 42px);
+  }
+  .roselune-ig-shop__header .roselune-kicker {
+    color: var(--roselune-ink);
+    font-size: .72rem;
+    letter-spacing: .24em;
+  }
+  .roselune-ig-shop__header h2 {
+    font-family: var(--roselune-serif-font, 'Georgia', serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.3vw, 2.15rem);
+    letter-spacing: .01em;
+    color: var(--roselune-heading);
+  }
+  .roselune-ig-shop__grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 58%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 0;
+    width: 100%;
+  }
+  .roselune-ig-shop__grid::-webkit-scrollbar { display: none; }
+  .roselune-ig-shop__item {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .roselune-ig-shop__link {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .roselune-ig-shop__media {
+    width: 100%;
+    height: 100%;
+  }
+  .roselune-ig-shop__media :is(.roselune-picture, img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+    transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+  }
+  .roselune-ig-shop__overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 8px;
+    padding: 16px;
+    text-align: center;
+    background: rgba(54, 24, 30, 0.38);
+    color: #ffffff;
+    font-size: .76rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .roselune-ig-shop__link:is(:hover, :focus-visible) .roselune-ig-shop__media :is(.roselune-picture, img) {
+      transform: scale(1.06);
+    }
+    .roselune-ig-shop__link:is(:hover, :focus-visible) .roselune-ig-shop__overlay {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .roselune-ig-shop__media :is(.roselune-picture, img),
+    .roselune-ig-shop__overlay { transition: none; }
+    .roselune-ig-shop__link:is(:hover, :focus-visible) .roselune-ig-shop__media :is(.roselune-picture, img) {
+      transform: none;
+    }
+  }
+  @media (min-width: 750px) {
+    .roselune-ig-shop { padding-top: var(--roselune-pad); }
+    .roselune-ig-shop__grid {
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      grid-template-columns: repeat(var(--ig-cols, 5), minmax(0, 1fr));
+      overflow-x: visible;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "ROSELUNE Instagram Shop",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "OUR MOST LOVED STYLES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Instagram Shop"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#9a8764"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Kicker color",
+      "default": "#5c3e43"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Top padding (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "instagram_post",
+      "name": "Instagram post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "lookbook_image",
+          "label": "Fallback lookbook image",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "1", "label": "Look 1" },
+            { "value": "2", "label": "Look 2" },
+            { "value": "3", "label": "Look 3" },
+            { "value": "4", "label": "Look 4" },
+            { "value": "5", "label": "Look 5" },
+            { "value": "princess-1", "label": "Princess 1" },
+            { "value": "princess-2", "label": "Princess 2" },
+            { "value": "princess-3", "label": "Princess 3" },
+            { "value": "princess-4", "label": "Princess 4" },
+            { "value": "garden", "label": "Garden" },
+            { "value": "royal", "label": "Royal" },
+            { "value": "mother", "label": "Mother & Me" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Hover label"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Linked product"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ROSELUNE Instagram Shop",
+      "blocks": [
+        { "type": "instagram_post", "settings": { "lookbook_image": "princess-1" } },
+        { "type": "instagram_post", "settings": { "lookbook_image": "princess-2" } },
+        { "type": "instagram_post", "settings": { "lookbook_image": "royal" } },
+        { "type": "instagram_post", "settings": { "lookbook_image": "princess-4" } },
+        { "type": "instagram_post", "settings": { "lookbook_image": "mother" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

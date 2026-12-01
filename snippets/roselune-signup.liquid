@@ -1,17 +1,36 @@
 {% doc %}
   @param {string} label - Submit button label
 {% enddoc %}
+{{ 'intl-tel-input-v29.5.12.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'roselune-phone.js' | asset_url }}"></script>
 {% assign form_id = 'roselune-signup-' | append: section.id %}
 {% assign default_label = 'actions.sign_up' | t %}
 {% form 'customer', id: form_id, class: 'roselune-signup' %}
   <input type="hidden" name="contact[tags]" value="newsletter">
-  <label for="{{ form_id }}-email" class="visually-hidden">{{ 'blocks.email_signup.label' | t }}</label>
   <div class="roselune-signup-fields">
+    <label for="{{ form_id }}-email" class="visually-hidden">{{ 'blocks.email_signup.label' | t }}</label>
     <input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" autocorrect="off"
       autocapitalize="off" required value="{{ form.email | escape }}" placeholder="{{ 'blocks.email_signup.placeholder' | t }}"
       {% if form.errors %}aria-invalid="true" aria-describedby="{{ form_id }}-status"{% endif %}>
+    <roselune-phone
+      data-country="{{ localization.country.iso_code | downcase | escape }}"
+      style="--iti-path-flags-1x: url('{{ 'intl-tel-input-flags-v29.5.12.webp' | asset_url }}'); --iti-path-flags-2x: url('{{ 'intl-tel-input-flags-2x-v29.5.12.webp' | asset_url }}');"
+    >
+      <input type="tel" inputmode="tel" autocomplete="off" aria-label="{{ 'blocks.contact_form.phone' | t }}"
+        aria-describedby="{{ form_id }}-note" placeholder="{{ 'blocks.contact_form.phone' | t }}">
+    </roselune-phone>
     <button class="roselune-button" type="submit">{{ label | default: default_label | escape }}</button>
   </div>
+  <p id="{{ form_id }}-note" class="roselune-signup-note">
+    Phone input preview. Subscribe with your email.
+    {% for policy in shop.policies %}
+      {% if policy != blank %}
+        {% if policy == shop.privacy_policy or policy == shop.terms_of_service %}
+          <a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  </p>
   {% if form.errors %}
     <div id="{{ form_id }}-status" role="alert">{{ form.errors | default_errors }}</div>
   {% elsif form.posted_successfully? %}
@@ -20,11 +39,18 @@
 {% endform %}
 {% stylesheet %}
   .roselune-signup { width: 100%; max-width: 36rem; }
-  .roselune-signup-fields { display: flex; flex-wrap: wrap; gap: 8px; }
-  .roselune-signup-fields input {
-    flex: 1 1 12rem; min-width: 0; width: 100%; min-height: 46px; padding: 10px 14px;
-    border: 1px solid currentColor; background: transparent; color: var(--roselune-ink); font: inherit;
+  .roselune-signup-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .roselune-signup-fields > input, roselune-phone input[type='tel'] {
+    min-width: 0; width: 100%; min-height: 46px; padding: 10px 14px;
+    border: 1px solid currentColor; border-radius: 4px; background: transparent; color: var(--roselune-ink); font: inherit;
   }
-  .roselune-signup-fields input::placeholder { color: inherit; opacity: .8; }
-  .roselune-signup-fields button { flex: 1 0 auto; }
+  .roselune-signup-fields > input::placeholder, roselune-phone input[type='tel']::placeholder { color: inherit; opacity: .8; }
+  roselune-phone { display: block; min-width: 0; }
+  roselune-phone .iti { display: block; font-size: .875rem; }
+  .roselune-signup-fields > .roselune-button { grid-column: 1 / -1; }
+  .roselune-signup .roselune-signup-note { margin-block: 8px 0; text-align: center; font-size: .75rem; }
+  .roselune-signup-note a { margin-inline-start: .4em; text-decoration: underline; }
+  @media (max-width: 359px) {
+    .roselune-signup-fields { grid-template-columns: minmax(0, 1fr); }
+  }
 {% endstylesheet %}

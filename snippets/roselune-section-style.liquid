@@ -95,6 +95,17 @@
   .roselune-showcase .roselune-button, .roselune-editorial-copy .roselune-button {
     background: transparent; border: 1px solid currentColor; color: var(--roselune-heading);
     text-transform: uppercase; font-family: var(--roselune-font); padding: 6px 20px; border-radius: 3px;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .roselune-showcase .roselune-button:is(:hover, :focus-visible),
+  .roselune-editorial-copy .roselune-button:is(:hover, :focus-visible) {
+    background: var(--roselune-heading);
+    color: var(--roselune-button-text);
+    border-color: var(--roselune-heading);
+    text-decoration: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .roselune-showcase .roselune-button, .roselune-editorial-copy .roselune-button { transition: none; }
   }
   .roselune-showcase .roselune-button::after, .roselune-editorial-copy .roselune-button::after { content: '→'; margin-inline-start: 10px; }
   @media (min-width: 750px) { .roselune-inner { padding-block: var(--roselune-pad); } }

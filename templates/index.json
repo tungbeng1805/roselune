@@ -503,12 +503,69 @@
         "review-3"
       ]
     },
+    "roselune-instagram-shop": {
+      "type": "roselune-instagram-shop",
+      "settings": {
+        "kicker": "OUR MOST LOVED STYLES",
+        "heading": "The Instagram Shop",
+        "columns": 5,
+        "background": "#ffffff",
+        "heading_color": "#9a8764",
+        "text_color": "#5c3e43",
+        "padding": 52,
+        "mobile_padding": 32
+      },
+      "blocks": {
+        "ig-1": {
+          "type": "instagram_post",
+          "settings": {
+            "lookbook_image": "princess-1",
+            "alt": "Roselune princess tulle dress"
+          }
+        },
+        "ig-2": {
+          "type": "instagram_post",
+          "settings": {
+            "lookbook_image": "princess-2",
+            "alt": "Roselune ivory silk puff-sleeve gown"
+          }
+        },
+        "ig-3": {
+          "type": "instagram_post",
+          "settings": {
+            "lookbook_image": "royal",
+            "alt": "Roselune royal velvet and bow gown"
+          }
+        },
+        "ig-4": {
+          "type": "instagram_post",
+          "settings": {
+            "lookbook_image": "princess-4",
+            "alt": "Roselune couture dress detail"
+          }
+        },
+        "ig-5": {
+          "type": "instagram_post",
+          "settings": {
+            "lookbook_image": "mother",
+            "alt": "Roselune Mother & Me matching couture"
+          }
+        }
+      },
+      "block_order": [
+        "ig-1",
+        "ig-2",
+        "ig-3",
+        "ig-4",
+        "ig-5"
+      ]
+    },
     "roselune-newsletter": {
       "type": "roselune-newsletter",
       "settings": {
         "heading": "JOIN OUR NEWSLETTER",
         "description": "Be the first to know about new collections and inspirations.",
-        "composition": "split",
+        "composition": "center",
         "use_roses": true,
         "padding": 20,
         "mobile_padding": 28,
@@ -525,6 +582,7 @@
     "roselune-accessories",
     "roselune-community",
     "roselune-feedback",
+    "roselune-instagram-shop",
     "roselune-newsletter",
     "hero_jVaWmY",
     "product_list_fa6P9H"
