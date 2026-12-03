@@ -32,11 +32,11 @@
       {% endif %}
     {% endif %}
     {% if show_quick %}
-      {% render 'quick-add', product: item, section_id: section.id, block: section %}
+      {% render 'quick-add', product: item, section_id: section.id, block: section, roselune_style: true %}
     {% endif %}
   </div>
   <div class="roselune-product-copy">
-    <h3><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h3>
+    <h3 class="roselune-product-title"><a class="roselune-boutique-title" href="{{ item.url | escape }}">{{ item.title | escape }}</a></h3>
     {% if s.show_price != false %}{% render 'price', product_resource: item, show_unit_price: true %}{% endif %}
     {% if s.show_swatches != false %}
       {% for option in item.options_with_values %}
@@ -70,14 +70,7 @@
   @media (hover: hover) { .roselune-product-media:hover .roselune-secondary { opacity: 1; } }
   .roselune-badge { pointer-events: none; position: absolute; top: 8px; inset-inline-start: 8px; background: var(--roselune-bg); color: var(--roselune-ink); padding: 4px 9px; font-size: .72rem; }
   .roselune-product-copy { text-align: var(--roselune-info-align); padding-block: 12px 4px; display: grid; gap: 6px; }
-  .roselune-product-copy h3 { font-family: var(--roselune-font, 'Inter', sans-serif); font-style: italic; }
-  .roselune-product-copy h3 a { position: relative; display: inline-block; color: inherit; text-decoration: none; }
-  .roselune-product-copy h3 a::after {
-    content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
-    background: currentColor; transition: width .3s cubic-bezier(.25, .8, .25, 1); pointer-events: none;
-  }
-  .roselune-product-copy h3 a:is(:hover, :focus-visible)::after { width: 100%; }
-  @media (prefers-reduced-motion: reduce) { .roselune-product-copy h3 a::after { transition: none; } }
+  .roselune-product-copy .roselune-product-title { font: inherit; letter-spacing: inherit; text-transform: inherit; }
   .roselune-options {
     display: inline-flex; align-items: center; justify-content: center; justify-self: center;
     padding: 6px 16px; border: 1px solid color-mix(in srgb, var(--roselune-heading) 45%, transparent);
@@ -89,5 +82,4 @@
   .roselune-swatches { display: flex; flex-wrap: wrap; justify-content: var(--roselune-info-align); gap: 2px; }
   .roselune-swatches a { width: 28px; height: 28px; display: grid; place-items: center; }
   .roselune-swatches .swatch { width: 18px; height: 18px; }
-  .roselune-product .quick-add { --padding-inline-end: 0px; --padding-block-end: 0px; --border-radius: var(--roselune-radius); }
 {% endstylesheet %}

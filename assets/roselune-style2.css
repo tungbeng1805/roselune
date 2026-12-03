@@ -1,46 +1,126 @@
 /* ROSELUNE Style 2 — Soft Silk & Champagne for Collection, Product, Cart & Mobile */
 
 /* Collection Page */
-.template-collection .shopify-section:first-of-type .section-background,
-.template-collection #MainContent > .shopify-section:first-child {
-  background: #f9eff0 !important;
-}
-.template-collection #MainContent > .shopify-section:first-child .text-block {
-  text-align: center;
-  margin-inline: auto;
-}
-.template-collection #MainContent > .shopify-section:first-child h1 {
-  font-family: var(--font-heading--family, 'Inter', sans-serif);
-  color: #752b36;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.template-collection .facets__form-wrapper,
-.template-collection .facets-horizontal {
-  border-bottom: 1px solid #f0e6e4;
-}
-.template-collection .facets__summary,
-.template-collection .sorting-filter__select-wrapper {
-  border-radius: 999px !important;
-  border: 1px solid #e7dad7 !important;
-  background: #fbf8f4 !important;
+.template-collection :is(
+  .facets--horizontal .facets__summary,
+  .facets--horizontal .sorting-filter__select-wrapper,
+  .facets-toggle .facets-toggle__button
+) {
+  min-height: 44px;
   padding-inline: 14px;
+  border: 1px solid #e4cfd2;
+  border-radius: 999px;
+  background: #fffaf8;
+  color: #752b36;
 }
-.template-collection .product-card__content,
-.template-collection .product-card {
-  text-align: center;
-}
-.template-collection .card-gallery,
-.template-collection .product-card-gallery {
-  border-radius: 12px !important;
-  overflow: hidden;
-  background: #faf4f2;
-}
-.template-collection .product-card .product-title,
-.template-collection .product-card h3 {
-  font-family: var(--roselune-font, 'Inter', sans-serif);
+
+.template-collection .product-grid__card [ref='productTitleLink'] p {
+  color: #752b36;
+  font-family: var(--font-heading--family, 'Inter', sans-serif);
+  font-size: 0.88rem;
   font-style: italic;
-  color: #543338;
+  font-weight: 400;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.template-collection .product-grid__card product-price {
+  color: #65464d;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 749px) {
+  .template-collection .facets-toggle {
+    box-sizing: content-box;
+    padding-inline: var(--page-margin);
+  }
+
+  .template-collection .facets-toggle__wrapper { margin-inline-start: 0; }
+}
+
+@media (min-width: 750px) {
+  .template-collection .product-grid-container .product-grid--grid[product-grid-view='default'] {
+    --product-grid-columns-desktop: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .template-collection .product-grid-container .product-grid--grid[product-grid-view='default'] {
+    --product-grid-columns-desktop: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .template-collection .product-grid-container .product-grid--grid[product-grid-view='default'] {
+    --product-grid-columns-desktop: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Quick add on ROSELUNE product images */
+.roselune-quick-add.quick-add {
+  --quick-add-offset: 10px;
+  --padding-inline-end: 0px;
+  --padding-block-end: 0px;
+  --border-radius: 0px;
+  --quick-add-mobile-display: flex;
+  --quick-add-foreground: #fffaf7;
+}
+
+.roselune-quick-add button.quick-add__button {
+  --quick-add-collapsed-width: max-content;
+  --button-color: var(--quick-add-foreground);
+
+  justify-content: center;
+  gap: 6px;
+  max-inline-size: calc(100% - 2 * var(--quick-add-offset));
+  min-block-size: 44px;
+  height: auto;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #752b36;
+  color: var(--quick-add-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  backdrop-filter: none;
+  opacity: 1;
+}
+
+.roselune-quick-add button.quick-add__button:is(:hover, :focus-visible) {
+  padding-inline-end: 12px;
+  background: #61222c;
+  scale: 1;
+}
+
+.roselune-quick-add button.quick-add__button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.roselune-quick-add .quick-add__button > .add-to-cart-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.roselune-quick-add button.quick-add__button[data-added='true'] {
+  color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .roselune-quick-add button.quick-add__button {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :is(.roselune-product-media, .card-gallery):is(:hover, :focus-within)
+    > .roselune-quick-add button.quick-add__button,
+  .roselune-quick-add[stay-visible] button.quick-add__button {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 /* Product Detail Page */
@@ -146,9 +226,6 @@
 }
 
 @media (max-width: 749px) {
-  .template-collection #MainContent > .shopify-section:first-child {
-    padding-block: 24px !important;
-  }
   .template-product .product-details {
     padding-inline: 16px !important;
   }

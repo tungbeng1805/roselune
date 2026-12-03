@@ -1,6 +1,10 @@
 
 
 {% assign product = closest.product %}
+{% assign roselune_style = false %}
+{% if request.page_type == 'collection' %}
+  {% assign roselune_style = true %}
+{% endif %}
 
 {% capture children %}
   {% unless product == blank %}
@@ -27,7 +31,7 @@
       </div>
     {%- endif -%}
     {% if product.available and settings.quick_add or settings.mobile_quick_add %}
-      {% render 'quick-add', product: product, section_id: section.id %}
+      {% render 'quick-add', product: product, section_id: section.id, roselune_style: roselune_style %}
     {% endif %}
   {% endunless %}
 {% endcapture %}

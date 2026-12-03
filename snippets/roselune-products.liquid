@@ -19,7 +19,7 @@
       <li>{% render 'roselune-product-card', item: item, s: s, sizes: sizes %}</li>
     {% endfor %}
   {% endcapture %}
-  <div class="roselune-products" style="--quick-add-display: flex; --quick-add-mobile-display: {% if settings.mobile_quick_add %}flex{% else %}none{% endif %}; --quick-add-mobile-opacity: 1">
+  <div class="roselune-products">
     {% render 'roselune-rail', items: cards, s: s %}
   </div>
 {% elsif allow_placeholders %}
@@ -118,3 +118,13 @@
 {% elsif request.design_mode %}
   <p class="roselune-editor-note">Choose a collection or select products to fill this showcase.</p>
 {% endif %}
+
+{% stylesheet %}
+  .roselune-boutique-title { position: relative; display: inline-block; font-family: var(--roselune-font, 'Inter', sans-serif); font-style: italic; font-size: .88rem; color: var(--roselune-heading); text-decoration: none; letter-spacing: .02em; }
+  .roselune-boutique-title::after {
+    content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
+    background: currentColor; transition: width .3s cubic-bezier(.25, .8, .25, 1); pointer-events: none;
+  }
+  .roselune-boutique-title:is(:hover, :focus-visible)::after { width: 100%; }
+  @media (prefers-reduced-motion: reduce) { .roselune-boutique-title::after { transition: none; } }
+{% endstylesheet %}

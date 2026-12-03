@@ -1,0 +1,104 @@
+<header
+  class="roselune-collection-heading"
+  style="--collection-roses: url('{{ 'roselune-roses.webp' | asset_url }}');"
+>
+  <div class="roselune-collection-heading__inner">
+    <div class="roselune-collection-heading__breadcrumb">
+      <a href="{{ routes.root_url }}">{{ 'accessibility.link_to_home' | t }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ collection.title | escape }}</span>
+    </div>
+    <h1>{{ collection.title | escape }}</h1>
+    {% if collection.description != blank %}
+      <div class="roselune-collection-heading__description rte">{{ collection.description }}</div>
+    {% elsif collection.handle == 'princess-dress' %}
+      <p class="roselune-collection-heading__description">Dreamy dresses for every little princess</p>
+    {% endif %}
+  </div>
+</header>
+
+{% stylesheet %}
+  .roselune-collection-heading {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(13px, 1.75vw, 32px) var(--page-margin);
+    background: radial-gradient(ellipse at top, #fff5f5, #f7e5e8);
+    color: #752b36;
+    text-align: center;
+  }
+
+  .roselune-collection-heading::before,
+  .roselune-collection-heading::after {
+    position: absolute;
+    inset-block-start: 0;
+    z-index: -1;
+    width: clamp(66px, 16vw, 240px);
+    aspect-ratio: 460 / 308;
+    background: var(--collection-roses) top left / contain no-repeat;
+    opacity: 0.65;
+    content: '';
+    pointer-events: none;
+  }
+
+  .roselune-collection-heading::before { left: 0; }
+  .roselune-collection-heading::after { right: 0; transform: scaleX(-1); }
+
+  .roselune-collection-heading__inner {
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    max-width: 44rem;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .roselune-collection-heading__breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .roselune-collection-heading__breadcrumb a { color: inherit; }
+  .roselune-collection-heading__breadcrumb a:hover { text-decoration: underline; }
+
+  .roselune-collection-heading h1 {
+    margin: 0;
+    color: inherit;
+    font-family: var(--font-heading--family, 'Inter', sans-serif);
+    font-size: clamp(1.05rem, 2.275vw, 2.1rem);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .roselune-collection-heading__description {
+    margin: 0;
+    color: #68424a;
+    font-size: clamp(0.875rem, 1.25vw, 1.05rem);
+    font-style: italic;
+  }
+
+  @media (max-width: 749px) {
+    .roselune-collection-heading::before,
+    .roselune-collection-heading::after { opacity: 0.4; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "ROSELUNE collection intro",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "presets": [
+    {
+      "name": "ROSELUNE collection intro"
+    }
+  ]
+}
+{% endschema %}

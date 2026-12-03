@@ -9,6 +9,465 @@
  */
 {
   "sections": {
+    "roselune-hero": {
+      "type": "roselune-hero-video",
+      "settings": {
+        "campaign_art": "garden",
+        "video_url": "",
+        "mobile_video_url": "",
+        "heading": "ROSELUNE",
+        "subheading": "PRINCESS COUTURE",
+        "tagline": "Where Little Dreams Bloom",
+        "description": "",
+        "button_label": "",
+        "button_url": "",
+        "secondary_label": "",
+        "secondary_url": "",
+        "desktop_position": "start",
+        "mobile_position": "center",
+        "vertical": "center",
+        "mobile_vertical": "end",
+        "alignment": "center",
+        "height_mode": "full_viewport",
+        "height": 720,
+        "mobile_height": 520,
+        "position": "center",
+        "overlay": "#341d1d",
+        "opacity": 25,
+        "background": "#60383b",
+        "text_color": "#ffffff",
+        "heading_color": "#ffffff",
+        "accent": "#974158",
+        "button_text": "#ffffff",
+        "heading_font": "playfair_display_n4",
+        "autoplay": true,
+        "loop": true,
+        "show_play": true,
+        "show_mute": false,
+        "sound_label": "Sound",
+        "padding": 24,
+        "mobile_padding": 12
+      }
+    },
+    "roselune-princess": {
+      "type": "roselune-collection-showcase",
+      "name": "Princess Dress",
+      "settings": {
+        "heading": "PRINCESS DRESS",
+        "description": "Dreamy dresses for every little princess",
+        "button_label": "View all",
+        "button_url": "",
+        "intro_layout": "center",
+        "collection": "princess-dress",
+        "products": [],
+        "limit": 8,
+        "ratio": "3 / 4",
+        "fit": "cover",
+        "radius": 12,
+        "card_shape": "default",
+        "info_align": "center",
+        "show_price": true,
+        "show_swatches": true,
+        "show_badges": true,
+        "show_options": false,
+        "show_quick_add": true,
+        "options_label": "Choose options",
+        "display": "carousel",
+        "arrows": true,
+        "pagination": false,
+        "columns": 4,
+        "tablet_columns": 3,
+        "mobile_columns": "2",
+        "gap": 20,
+        "width": 1520,
+        "heading_font": "playfair_display_n4",
+        "use_roses": false,
+        "background": "#f9eff0",
+        "text_color": "#5c3e43",
+        "heading_color": "#752b36",
+        "accent": "#974158",
+        "button_text": "#ffffff",
+        "padding": 60,
+        "mobile_padding": 32
+      }
+    },
+    "roselune-royal": {
+      "type": "roselune-collection-showcase",
+      "name": "Royal Dress",
+      "settings": {
+        "heading": "ROYAL DRESS",
+        "description": "Timeless elegance for life's most special occasions",
+        "button_label": "View all",
+        "button_url": "",
+        "intro_layout": "center",
+        "collection": "princess-dress",
+        "products": [],
+        "limit": 8,
+        "ratio": "3 / 4",
+        "fit": "cover",
+        "radius": 12,
+        "card_shape": "default",
+        "info_align": "center",
+        "show_price": true,
+        "show_swatches": true,
+        "show_badges": true,
+        "show_options": false,
+        "show_quick_add": true,
+        "options_label": "Choose options",
+        "display": "carousel",
+        "arrows": true,
+        "pagination": false,
+        "columns": 4,
+        "tablet_columns": 3,
+        "mobile_columns": "2",
+        "gap": 20,
+        "width": 1520,
+        "heading_font": "playfair_display_n4",
+        "use_roses": false,
+        "background": "#fbf8f4",
+        "text_color": "#5c3e43",
+        "heading_color": "#752b36",
+        "accent": "#974158",
+        "button_text": "#ffffff",
+        "padding": 60,
+        "mobile_padding": 32
+      }
+    },
+    "roselune-mother": {
+      "type": "roselune-collection-banner",
+      "name": "Mother & Me",
+      "settings": {
+        "kicker": "",
+        "heading": "MOTHER & ME",
+        "description": "Matching couture looks crafted for unforgettable moments together",
+        "button_label": "View all",
+        "button_url": "",
+        "campaign_art": "mother",
+        "composition": "story_banner",
+        "alignment": "center",
+        "position": "center",
+        "height": 420,
+        "mobile_height": 280,
+        "natural_mobile": true,
+        "overlay": "#41252e",
+        "opacity": 0,
+        "banner_text": "#ffffff",
+        "show_products": true,
+        "collection": "",
+        "products": [],
+        "limit": 8,
+        "ratio": "3 / 4",
+        "display": "carousel",
+        "arrows": true,
+        "pagination": false,
+        "columns": 4,
+        "tablet_columns": 3,
+        "mobile_columns": "2",
+        "gap": 20,
+        "radius": 12,
+        "autoplay": true,
+        "loop": true,
+        "show_play": true,
+        "heading_font": "playfair_display_n4",
+        "background": "#ffffff",
+        "text_color": "#5c3e43",
+        "heading_color": "#752b36",
+        "accent": "#974158",
+        "button_text": "#ffffff",
+        "padding": 0,
+        "mobile_padding": 0
+      }
+    },
+    "roselune-accessories": {
+      "type": "roselune-collection-showcase",
+      "name": "Accessories",
+      "settings": {
+        "heading": "ACCESSORIES",
+        "description": "The perfect finishing touches",
+        "button_label": "View all",
+        "button_url": "",
+        "intro_layout": "center",
+        "collection": "",
+        "products": [],
+        "limit": 12,
+        "ratio": "1 / 1",
+        "fit": "cover",
+        "radius": 0,
+        "card_shape": "circle",
+        "info_align": "start",
+        "show_price": true,
+        "show_swatches": true,
+        "show_badges": true,
+        "show_options": false,
+        "show_quick_add": false,
+        "options_label": "Choose options",
+        "display": "carousel",
+        "arrows": true,
+        "pagination": false,
+        "columns": 6,
+        "tablet_columns": 3,
+        "mobile_columns": "2",
+        "gap": 20,
+        "width": 1520,
+        "heading_font": "playfair_display_n4",
+        "use_roses": false,
+        "background": "#f9eff0",
+        "text_color": "#5c3e43",
+        "heading_color": "#752b36",
+        "accent": "#974158",
+        "button_text": "#ffffff",
+        "padding": 56,
+        "mobile_padding": 28
+      }
+    },
+    "roselune-community": {
+      "type": "roselune-community",
+      "blocks": {
+        "roselune-look-4": {
+          "type": "roselune-post",
+          "settings": {
+            "lookbook_image": "garden",
+            "customer": "",
+            "caption": "",
+            "alt": "Pink ruffled gown in the rose garden",
+            "social_url": "",
+            "product": ""
+          }
+        },
+        "roselune-look-1": {
+          "type": "roselune-post",
+          "settings": {
+            "lookbook_image": "princess-1",
+            "customer": "",
+            "caption": "",
+            "alt": "Ivory satin princess dress",
+            "social_url": "",
+            "product": ""
+          }
+        },
+        "roselune-look-2": {
+          "type": "roselune-post",
+          "settings": {
+            "lookbook_image": "royal",
+            "customer": "",
+            "caption": "",
+            "alt": "Burgundy velvet gown with ivory bow",
+            "social_url": "",
+            "product": ""
+          }
+        },
+        "roselune-look-3": {
+          "type": "roselune-post",
+          "settings": {
+            "lookbook_image": "princess-3",
+            "customer": "",
+            "caption": "",
+            "alt": "Pastel butterfly tulle dress",
+            "social_url": "",
+            "product": ""
+          }
+        },
+        "roselune-look-5": {
+          "type": "roselune-post",
+          "settings": {
+            "lookbook_image": "mother",
+            "customer": "",
+            "caption": "",
+            "alt": "Mother and daughter in matching blush couture",
+            "social_url": "",
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "roselune-look-4",
+        "roselune-look-1",
+        "roselune-look-2",
+        "roselune-look-3",
+        "roselune-look-5"
+      ],
+      "settings": {
+        "heading": "OUR COMMUNITY",
+        "description": "Little Princesses in ROSELUNE",
+        "button_label": "Follow ROSELUNE",
+        "button_url": "",
+        "social_label": "View post",
+        "intro_layout": "center",
+        "columns": 5,
+        "tablet_columns": 3,
+        "mobile_columns": "2",
+        "gap": 14,
+        "display": "staggered",
+        "arrows": true,
+        "pagination": false,
+        "ratio": "3 / 4",
+        "heading_font": "playfair_display_n4",
+        "background": "#ffffff",
+        "text_color": "#60383b",
+        "heading_color": "#752b36",
+        "accent": "#974158",
+        "button_text": "#ffffff",
+        "padding": 56,
+        "mobile_padding": 28
+      }
+    },
+    "roselune-feedback": {
+      "type": "roselune-testimonials",
+      "blocks": {
+        "review-1": {
+          "type": "roselune-review",
+          "settings": {
+            "customer": "— Elena M., Paris",
+            "show_rating": true,
+            "rating": 5,
+            "title": "",
+            "review": "“The tulle layers and delicate rose details took our breath away. My daughter felt like a true storybook princess.”",
+            "location": "",
+            "product": ""
+          }
+        },
+        "review-2": {
+          "type": "roselune-review",
+          "settings": {
+            "customer": "— Sophia L., London",
+            "show_rating": true,
+            "rating": 5,
+            "title": "",
+            "review": "“Impeccable craftsmanship and soft lining. She wore it all evening at our family celebration without a single complaint.”",
+            "location": "",
+            "product": ""
+          }
+        },
+        "review-3": {
+          "type": "roselune-review",
+          "settings": {
+            "customer": "— Claire V., New York",
+            "show_rating": true,
+            "rating": 5,
+            "title": "",
+            "review": "“Our Mother & Me matching gowns were the highlight of the photoshoot. Truly heirloom-quality couture.”",
+            "location": "",
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3"
+      ],
+      "settings": {
+        "heading": "CUSTOMER'S STORIES",
+        "description": "",
+        "columns": 3,
+        "tablet_columns": 3,
+        "mobile_columns": "1",
+        "gap": 24,
+        "display": "grid",
+        "arrows": true,
+        "pagination": false,
+        "heading_font": "playfair_display_n4",
+        "background": "#fbf8f4",
+        "text_color": "#60383b",
+        "heading_color": "#752b36",
+        "accent": "#974158",
+        "button_text": "#ffffff",
+        "card_background": "#ffffff",
+        "star_color": "#c4924c",
+        "padding": 52,
+        "mobile_padding": 28
+      }
+    },
+    "roselune-instagram-shop": {
+      "type": "roselune-instagram-shop",
+      "blocks": {
+        "ig-1": {
+          "type": "instagram_post",
+          "settings": {
+            "lookbook_image": "princess-1",
+            "alt": "Roselune princess tulle dress",
+            "caption": "",
+            "product": "",
+            "link": ""
+          }
+        },
+        "ig-2": {
+          "type": "instagram_post",
+          "settings": {
+            "lookbook_image": "princess-2",
+            "alt": "Roselune ivory silk puff-sleeve gown",
+            "caption": "",
+            "product": "",
+            "link": ""
+          }
+        },
+        "ig-3": {
+          "type": "instagram_post",
+          "settings": {
+            "lookbook_image": "royal",
+            "alt": "Roselune royal velvet and bow gown",
+            "caption": "",
+            "product": "",
+            "link": ""
+          }
+        },
+        "ig-4": {
+          "type": "instagram_post",
+          "settings": {
+            "lookbook_image": "princess-4",
+            "alt": "Roselune couture dress detail",
+            "caption": "",
+            "product": "",
+            "link": ""
+          }
+        },
+        "ig-5": {
+          "type": "instagram_post",
+          "settings": {
+            "lookbook_image": "mother",
+            "alt": "Roselune Mother & Me matching couture",
+            "caption": "",
+            "product": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "ig-1",
+        "ig-2",
+        "ig-3",
+        "ig-4",
+        "ig-5"
+      ],
+      "settings": {
+        "kicker": "OUR MOST LOVED STYLES",
+        "heading": "The Instagram Shop",
+        "columns": 5,
+        "background": "#ffffff",
+        "heading_color": "#9a8764",
+        "text_color": "#5c3e43",
+        "padding": 52,
+        "mobile_padding": 32
+      }
+    },
+    "roselune-newsletter": {
+      "type": "roselune-newsletter",
+      "settings": {
+        "heading": "JOIN OUR NEWSLETTER",
+        "description": "Be the first to know about new collections and inspirations.",
+        "subscribe_label": "Subscribe",
+        "use_roses": true,
+        "composition": "center",
+        "heading_font": "playfair_display_n4",
+        "background": "#f2d6d6",
+        "text_color": "#60383b",
+        "heading_color": "#752b36",
+        "accent": "#974158",
+        "button_text": "#ffffff",
+        "padding": 20,
+        "mobile_padding": 28
+      }
+    },
     "hero_jVaWmY": {
       "type": "hero",
       "blocks": {
@@ -17,7 +476,6 @@
           "name": "t:names.heading",
           "settings": {
             "text": "<p>Browse our latest products</p>",
-            "text_color": "{{ settings.color_palette.background }}",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -28,6 +486,7 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
+            "text_color": "{{ settings.color_palette.background }}",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -49,6 +508,7 @@
             "custom_button_background": "rgba(0,0,0,0)",
             "custom_button_text": "{{ settings.color_palette.background }}",
             "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
             "width": "fit-content",
             "custom_width": 100,
             "width_mobile": "fit-content",
@@ -61,6 +521,7 @@
         "text_YLPk4p",
         "button_H9gpTf"
       ],
+      "disabled": true,
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
@@ -69,6 +530,7 @@
         "custom_mobile_media": false,
         "media_type_1_mobile": "image",
         "media_type_2_mobile": "image",
+        "link": "",
         "open_in_new_tab": false,
         "content_direction": "column",
         "vertical_on_mobile": true,
@@ -90,8 +552,7 @@
         "reflection_opacity": 75,
         "padding-block-start": 100,
         "padding-block-end": 72
-      },
-      "disabled": true
+      }
     },
     "product_list_fa6P9H": {
       "type": "product-list",
@@ -116,11 +577,13 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -138,10 +601,12 @@
                 "alignment": "left",
                 "type_preset": "h4",
                 "font": "var(--font-body--family)",
+                "font_size": "1rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -159,6 +624,10 @@
                 "label": "View all",
                 "open_in_new_tab": false,
                 "style_class": "link",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
                 "width": "fit-content",
                 "custom_width": 100,
                 "width_mobile": "fit-content",
@@ -178,9 +647,11 @@
           "static": true,
           "settings": {
             "product_card_gap": 4,
+            "background_color": "",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -196,6 +667,7 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -218,6 +690,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -243,6 +716,7 @@
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
+                "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -258,6 +732,7 @@
           ]
         }
       },
+      "disabled": true,
       "name": "t:names.product_list",
       "settings": {
         "collection": "all",
@@ -277,300 +752,6 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 48,
         "padding-block-end": 48
-      },
-      "disabled": true
-    },
-    "roselune-hero": {
-      "type": "roselune-hero-video",
-      "settings": {
-        "button_url": "",
-        "campaign_art": "garden",
-        "height_mode": "full_viewport",
-        "desktop_position": "start",
-        "mobile_position": "center",
-        "mobile_vertical": "end",
-        "alignment": "center",
-        "opacity": 25,
-        "overlay": "#341d1d",
-        "height": 720,
-        "mobile_height": 520,
-        "padding": 24,
-        "mobile_padding": 12,
-        "button_label": ""
-      }
-    },
-    "roselune-princess": {
-      "type": "roselune-collection-showcase",
-      "name": "Princess Dress",
-      "settings": {
-        "description": "Dreamy dresses for every little princess",
-        "intro_layout": "center",
-        "use_roses": false,
-        "background": "#f9eff0",
-        "heading_color": "#752b36",
-        "text_color": "#5c3e43",
-        "ratio": "3 / 4",
-        "radius": 12,
-        "gap": 20,
-        "padding": 60,
-        "mobile_padding": 32,
-        "info_align": "center",
-        "show_options": false
-      }
-    },
-    "roselune-royal": {
-      "type": "roselune-collection-showcase",
-      "name": "Royal Dress",
-      "settings": {
-        "heading": "ROYAL DRESS",
-        "description": "Timeless elegance for life's most special occasions",
-        "intro_layout": "center",
-        "display": "carousel",
-        "arrows": true,
-        "use_roses": false,
-        "background": "#fbf8f4",
-        "heading_color": "#752b36",
-        "text_color": "#5c3e43",
-        "columns": 4,
-        "tablet_columns": 3,
-        "limit": 8,
-        "ratio": "3 / 4",
-        "radius": 12,
-        "gap": 20,
-        "padding": 60,
-        "mobile_padding": 32,
-        "info_align": "center",
-        "show_options": false
-      }
-    },
-    "roselune-mother": {
-      "type": "roselune-collection-banner",
-      "name": "Mother & Me",
-      "settings": {
-        "heading": "MOTHER & ME",
-        "description": "Matching couture looks crafted for unforgettable moments together",
-        "button_label": "View all",
-        "composition": "story_banner",
-        "show_products": true,
-        "display": "carousel",
-        "arrows": true,
-        "columns": 4,
-        "tablet_columns": 3,
-        "limit": 8,
-        "ratio": "3 / 4",
-        "radius": 12,
-        "gap": 20,
-        "background": "#ffffff",
-        "campaign_art": "mother",
-        "opacity": 0,
-        "height": 420,
-        "mobile_height": 280,
-        "heading_color": "#752b36",
-        "text_color": "#5c3e43",
-        "padding": 0,
-        "mobile_padding": 0
-      }
-    },
-    "roselune-accessories": {
-      "type": "roselune-collection-showcase",
-      "name": "Accessories",
-      "settings": {
-        "heading": "ACCESSORIES",
-        "description": "The perfect finishing touches",
-        "display": "carousel",
-        "arrows": true,
-        "intro_layout": "center",
-        "card_shape": "circle",
-        "use_roses": false,
-        "background": "#f9eff0",
-        "heading_color": "#752b36",
-        "text_color": "#5c3e43",
-        "columns": 6,
-        "limit": 12,
-        "ratio": "1 / 1",
-        "gap": 20,
-        "padding": 56,
-        "mobile_padding": 28
-      }
-    },
-    "roselune-community": {
-      "type": "roselune-community",
-      "settings": {
-        "intro_layout": "center",
-        "description": "Little Princesses in ROSELUNE",
-        "display": "staggered",
-        "columns": 5,
-        "tablet_columns": 3,
-        "ratio": "3 / 4",
-        "gap": 14,
-        "padding": 56,
-        "mobile_padding": 28,
-        "background": "#ffffff",
-        "heading_color": "#752b36"
-      },
-      "blocks": {
-        "roselune-look-1": {
-          "type": "roselune-post",
-          "settings": {
-            "lookbook_image": "princess-1",
-            "alt": "Ivory satin princess dress"
-          }
-        },
-        "roselune-look-2": {
-          "type": "roselune-post",
-          "settings": {
-            "lookbook_image": "royal",
-            "alt": "Burgundy velvet gown with ivory bow"
-          }
-        },
-        "roselune-look-3": {
-          "type": "roselune-post",
-          "settings": {
-            "lookbook_image": "princess-3",
-            "alt": "Pastel butterfly tulle dress"
-          }
-        },
-        "roselune-look-4": {
-          "type": "roselune-post",
-          "settings": {
-            "lookbook_image": "garden",
-            "alt": "Pink ruffled gown in the rose garden"
-          }
-        },
-        "roselune-look-5": {
-          "type": "roselune-post",
-          "settings": {
-            "lookbook_image": "mother",
-            "alt": "Mother and daughter in matching blush couture"
-          }
-        }
-      },
-      "block_order": [
-        "roselune-look-4",
-        "roselune-look-1",
-        "roselune-look-2",
-        "roselune-look-3",
-        "roselune-look-5"
-      ]
-    },
-    "roselune-feedback": {
-      "type": "roselune-testimonials",
-      "settings": {
-        "heading": "CUSTOMER'S STORIES",
-        "display": "grid",
-        "columns": 3,
-        "tablet_columns": 3,
-        "gap": 24,
-        "background": "#fbf8f4",
-        "card_background": "#ffffff",
-        "star_color": "#c4924c",
-        "heading_color": "#752b36",
-        "padding": 52,
-        "mobile_padding": 28
-      },
-      "blocks": {
-        "review-1": {
-          "type": "roselune-review",
-          "settings": {
-            "show_rating": true,
-            "rating": 5,
-            "review": "“The tulle layers and delicate rose details took our breath away. My daughter felt like a true storybook princess.”",
-            "customer": "— Elena M., Paris"
-          }
-        },
-        "review-2": {
-          "type": "roselune-review",
-          "settings": {
-            "show_rating": true,
-            "rating": 5,
-            "review": "“Impeccable craftsmanship and soft lining. She wore it all evening at our family celebration without a single complaint.”",
-            "customer": "— Sophia L., London"
-          }
-        },
-        "review-3": {
-          "type": "roselune-review",
-          "settings": {
-            "show_rating": true,
-            "rating": 5,
-            "review": "“Our Mother & Me matching gowns were the highlight of the photoshoot. Truly heirloom-quality couture.”",
-            "customer": "— Claire V., New York"
-          }
-        }
-      },
-      "block_order": [
-        "review-1",
-        "review-2",
-        "review-3"
-      ]
-    },
-    "roselune-instagram-shop": {
-      "type": "roselune-instagram-shop",
-      "settings": {
-        "kicker": "OUR MOST LOVED STYLES",
-        "heading": "The Instagram Shop",
-        "columns": 5,
-        "background": "#ffffff",
-        "heading_color": "#9a8764",
-        "text_color": "#5c3e43",
-        "padding": 52,
-        "mobile_padding": 32
-      },
-      "blocks": {
-        "ig-1": {
-          "type": "instagram_post",
-          "settings": {
-            "lookbook_image": "princess-1",
-            "alt": "Roselune princess tulle dress"
-          }
-        },
-        "ig-2": {
-          "type": "instagram_post",
-          "settings": {
-            "lookbook_image": "princess-2",
-            "alt": "Roselune ivory silk puff-sleeve gown"
-          }
-        },
-        "ig-3": {
-          "type": "instagram_post",
-          "settings": {
-            "lookbook_image": "royal",
-            "alt": "Roselune royal velvet and bow gown"
-          }
-        },
-        "ig-4": {
-          "type": "instagram_post",
-          "settings": {
-            "lookbook_image": "princess-4",
-            "alt": "Roselune couture dress detail"
-          }
-        },
-        "ig-5": {
-          "type": "instagram_post",
-          "settings": {
-            "lookbook_image": "mother",
-            "alt": "Roselune Mother & Me matching couture"
-          }
-        }
-      },
-      "block_order": [
-        "ig-1",
-        "ig-2",
-        "ig-3",
-        "ig-4",
-        "ig-5"
-      ]
-    },
-    "roselune-newsletter": {
-      "type": "roselune-newsletter",
-      "settings": {
-        "heading": "JOIN OUR NEWSLETTER",
-        "description": "Be the first to know about new collections and inspirations.",
-        "composition": "center",
-        "use_roses": true,
-        "padding": 20,
-        "mobile_padding": 28,
-        "background": "#f2d6d6",
-        "heading_color": "#752b36"
       }
     }
   },
