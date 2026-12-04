@@ -36,9 +36,7 @@ class CartDrawerComponent extends Component {
     this.addEventListener(ThemeEvents.cartSectionRestored, this.#handleCartSectionRestored);
     this.addEventListener('click', this.#handleInstallmentsClick, true);
 
-    // The restore path sets [open] before this module loads, so the
-    // theme-drawer:open event will have already fired. Use the attribute
-    // check so this works even before <theme-drawer> upgrades.
+    // The drawer may have opened before this component connected.
     if (this.#themeDrawer?.hasAttribute('open')) {
       this.#handleDrawerOpen();
     }
@@ -55,11 +53,8 @@ class CartDrawerComponent extends Component {
   /**
    * Recomputes the sticky summary after a back/forward cache restore re-renders the cart items.
    *
-   * On viewports at or above 990px an open drawer survives a navigation and is reopened during
-   * parsing (see the restore script in `snippets/theme-drawer.liquid`), so no open event fires
-   * on the way back and the measurement taken before the shopper left is the one still applied.
-   * An empty drawer measured as unpinned would keep the checkout CTA scrolling away once the
-   * restore fills it with line items.
+   * A cached page can resume with the drawer open without dispatching an open event.
+   * Recalculate because refreshed items and totals can change the summary height.
    */
   #handleCartSectionRestored = () => {
     requestAnimationFrame(() => this.#updateStickyState());

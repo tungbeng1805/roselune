@@ -242,7 +242,7 @@
                         <dl class="cart-items__variants">
                           {%- for option in item.options_with_values -%}
                             <div class="cart-items__variant">
-                              <dt class="visually-hidden">{{ option.name }}:</dt>
+                              <dt{% unless context == 'drawer' %} class="visually-hidden"{% endunless %}>{{ option.name }}:</dt>
                               <dd>
                                 {{- option.value -}}
                                 {%- if forloop.last != true %},&nbsp;{% endif -%}
@@ -301,41 +301,43 @@
                     {%- endif -%}
                   </div>
 
-                  <div class="cart-items__unit-price-wrapper">
-                    <div>
-                      {% if item.original_price != item.final_price %}
-                        <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
-                        <span
-                          ><bdi>{{ item.final_price | money }}</bdi></span
-                        >
-                        <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
-                        <s class="compare-at-price">
-                          {% if item.variant.compare_at_price > item.original_price %}
-                            <bdi>{{ item.variant.compare_at_price | money }}</bdi>
-                          {% else %}
-                            <bdi>{{ item.original_price | money }}</bdi>
-                          {% endif %}
-                        </s>
-                      {% else %}
-                        {% if item.variant.compare_at_price > item.original_price %}
+                  {% unless context == 'drawer' %}
+                    <div class="cart-items__unit-price-wrapper">
+                      <div>
+                        {% if item.original_price != item.final_price %}
                           <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
-                        {% else %}
-                          <span class="visually-hidden">{{ 'content.price' | t }}</span>
-                        {% endif %}
-
-                        <span
-                          ><bdi>{{ item.original_price | money }}</bdi></span
-                        >
-
-                        {% if item.variant.compare_at_price > item.original_price %}
-                          <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
-                          <s class="compare-at-price"
-                            ><bdi>{{ item.variant.compare_at_price | money }}</bdi></s
+                          <span
+                            ><bdi>{{ item.final_price | money }}</bdi></span
                           >
+                          <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
+                          <s class="compare-at-price">
+                            {% if item.variant.compare_at_price > item.original_price %}
+                              <bdi>{{ item.variant.compare_at_price | money }}</bdi>
+                            {% else %}
+                              <bdi>{{ item.original_price | money }}</bdi>
+                            {% endif %}
+                          </s>
+                        {% else %}
+                          {% if item.variant.compare_at_price > item.original_price %}
+                            <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
+                          {% else %}
+                            <span class="visually-hidden">{{ 'content.price' | t }}</span>
+                          {% endif %}
+
+                          <span
+                            ><bdi>{{ item.original_price | money }}</bdi></span
+                          >
+
+                          {% if item.variant.compare_at_price > item.original_price %}
+                            <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
+                            <s class="compare-at-price"
+                              ><bdi>{{ item.variant.compare_at_price | money }}</bdi></s
+                            >
+                          {% endif %}
                         {% endif %}
-                      {% endif %}
+                      </div>
                     </div>
-                  </div>
+                  {% endunless %}
                 </td>
                 <td
                   class="cart-items__quantity"
@@ -363,7 +365,7 @@
                     %}
 
                     <button
-                      class="button cart-items__remove"
+                      class="button cart-items__remove{% if context == 'drawer' %} button-unstyled{% endif %}"
                       type="button"
                       aria-label="{{ 'accessibility.remove_item' | t: title: item.title | escape }}"
                       on:click="/onLineItemRemove/{{ item.index | plus: 1 }}"
@@ -372,8 +374,12 @@
                         hidden
                       {% endif %}
                     >
-                      {{- 'icon-delete.svg' | inline_asset_content -}}
-                      <span class="visually-hidden">{{ 'accessibility.remove' | t }}</span>
+                      {% if context == 'drawer' %}
+                        {{- 'actions.remove' | t -}}
+                      {% else %}
+                        {{- 'icon-delete.svg' | inline_asset_content -}}
+                        <span class="visually-hidden">{{ 'accessibility.remove' | t }}</span>
+                      {% endif %}
                     </button>
                   </div>
                 </td>
@@ -508,14 +514,13 @@
     min-width: 0;
   }
 
-  /* Cart drawer: separate grid areas for variants and unit price */
+  /* Cart drawer: let variants and quantity span the space beside the image. */
   .cart-items__table-row--full-width-variants {
     grid-template-columns: clamp(2.5rem, 15cqi, 7.5rem) minmax(0, 1fr) auto;
-    grid-template-rows: repeat(4, min-content) 1fr;
+    grid-template-rows: repeat(3, min-content) 1fr;
     grid-template-areas:
       'media details price'
       'media variants variants'
-      'media unit_price unit_price'
       'media quantity quantity'
       'media error error';
 
@@ -537,11 +542,6 @@
       p {
         margin: 0;
       }
-    }
-
-    .cart-items__unit-price-wrapper {
-      grid-area: unit_price;
-      font-size: var(--font-size--sm);
     }
 
     .cart-items__price {
@@ -809,13 +809,12 @@
       align-items: flex-end;
     }
 
-    /* Cart drawer: separate areas for variants and unit price */
+    /* Cart drawer: show the variants across the row under the product title. */
     .cart-items__table-row--full-width-variants {
-      grid-template-rows: min-content min-content min-content 1fr;
+      grid-template-rows: min-content min-content 1fr;
       grid-template-areas:
         'media details quantity price'
         'media variants variants variants'
-        'media unit_price unit_price unit_price'
         'media error error error';
 
       .cart-items__quantity,

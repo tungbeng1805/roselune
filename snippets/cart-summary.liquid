@@ -3,6 +3,7 @@
 
   @param {string} [accelerated_checkout_buttons_layout] - { 'vertical' } Forced layout of the additional checkout buttons, instead of relying on platform's layout.
   @param {string} [section_id] - The section ID for cart discount component.
+  @param {boolean} [in_drawer] - Shows the discount form directly in the cart drawer.
 {%- enddoc -%}
 
 {% render 'text-component-shimmer-styles' %}
@@ -111,105 +112,120 @@
           endif
         %}
 
-        {% capture cart_discount_accordion_children %}
-          <details
-            {% if disclosure_expanded %}
-              open
+        {% capture cart_discount_content %}
+          <cart-discount-component
+            {% if section_id != blank %}
+              data-section-id="{{ section_id }}"
             {% endif %}
           >
-            <summary class="cart-discount__summary">
-              <span class="cart-discount__label cart-primary-typography">{{ 'content.discount' | t }}</span>
-
-              <span class="cart-totals__icon">
-                {{- 'icon-plus.svg' | inline_asset_content -}}
-              </span>
-            </summary>
-
-            <div class="details-content">
-              <div id="cart-discount-disclosure">
-                <cart-discount-component
-                  {% if section_id != blank %}
-                    data-section-id="{{ section_id }}"
-                  {% endif %}
+            <div class="cart-discount__content">
+              <form
+                on:submit="/applyDiscount"
+                onsubmit="return false;"
+                class="cart-discount__form"
+              >
+                <label
+                  for="cart-discount"
+                  class="visually-hidden"
                 >
-                  <div class="cart-discount__content">
-                    <form
-                      on:submit="/applyDiscount"
-                      onsubmit="return false;"
-                      class="cart-discount__form"
-                    >
-                      <label
-                        for="cart-discount"
-                        class="visually-hidden"
-                      >
-                        {{- 'accessibility.discount' | t -}}
-                      </label>
-                      <input
-                        id="cart-discount"
-                        class="cart-discount__input"
-                        type="text"
-                        name="discount"
-                        size="8"
-                        placeholder="{{ 'content.discount_code' | t }}"
-                        required
-                        data-skip-node-update
-                      >
-                      <button
-                        type="submit"
-                        class="button cart-discount__button"
-                      >
-                        {{ 'actions.apply' | t }}
-                      </button>
-                    </form>
-                  </div>
-                  <div
-                    class="cart-discount__error hidden"
-                    role="alert"
-                    ref="cartDiscountError"
-                  >
-                    <span class="svg-wrapper">
-                      {{- 'icon-error.svg' | inline_asset_content -}}
-                    </span>
-                    <small
-                      class="cart-discount__error-text cart-primary-typography hidden"
-                      ref="cartDiscountErrorDiscountCode"
-                    >
-                      {{ 'content.discount_code_error' | t: code: 'test' }}
-                    </small>
-                    <small
-                      class="cart-discount__error-text cart-primary-typography hidden"
-                      ref="cartDiscountErrorShipping"
-                    >
-                      {{ 'content.shipping_discount_error' | t }}
-                    </small>
-                  </div>
-                  <ul class="cart-discount__codes">
-                    {% for discount_code in discount_codes %}
-                      <li
-                        class="cart-discount__pill"
-                        data-discount-code="{{ discount_code }}"
-                        aria-label="{{ 'accessibility.discount_applied' | t: code: discount_code }}"
-                      >
-                        <p class="cart-discount__pill-code">
-                          <bdi>{{ discount_code }}</bdi>
-                        </p>
-                        <button
-                          type="button"
-                          on:click="/removeDiscount"
-                          class="cart-discount__pill-remove svg-wrapper svg-wrapper--smaller button-unstyled"
-                          aria-label="{{ 'actions.remove_discount' | t: code: discount_code }}"
-                        >
-                          {{- 'icon-filters-close.svg' | inline_asset_content -}}
-                        </button>
-                      </li>
-                    {% endfor %}
-                  </ul>
-                </cart-discount-component>
-              </div>
+                  {{- 'accessibility.discount' | t -}}
+                </label>
+                <input
+                  id="cart-discount"
+                  class="cart-discount__input"
+                  type="text"
+                  name="discount"
+                  size="8"
+                  placeholder="{{ 'content.discount_code' | t }}"
+                  required
+                  data-skip-node-update
+                >
+                {% if in_drawer %}
+                  <span class="cart-discount__tag" aria-hidden="true">
+                    {{- 'icon-discount.svg' | inline_asset_content -}}
+                  </span>
+                {% endif %}
+                <button
+                  type="submit"
+                  class="button cart-discount__button"
+                >
+                  {{ 'actions.apply' | t }}
+                </button>
+              </form>
             </div>
-          </details>
+            <div
+              class="cart-discount__error hidden"
+              role="alert"
+              ref="cartDiscountError"
+            >
+              <span class="svg-wrapper">
+                {{- 'icon-error.svg' | inline_asset_content -}}
+              </span>
+              <small
+                class="cart-discount__error-text cart-primary-typography hidden"
+                ref="cartDiscountErrorDiscountCode"
+              >
+                {{ 'content.discount_code_error' | t: code: 'test' }}
+              </small>
+              <small
+                class="cart-discount__error-text cart-primary-typography hidden"
+                ref="cartDiscountErrorShipping"
+              >
+                {{ 'content.shipping_discount_error' | t }}
+              </small>
+            </div>
+            <ul class="cart-discount__codes">
+              {% for discount_code in discount_codes %}
+                <li
+                  class="cart-discount__pill"
+                  data-discount-code="{{ discount_code }}"
+                  aria-label="{{ 'accessibility.discount_applied' | t: code: discount_code }}"
+                >
+                  <p class="cart-discount__pill-code">
+                    <bdi>{{ discount_code }}</bdi>
+                  </p>
+                  <button
+                    type="button"
+                    on:click="/removeDiscount"
+                    class="cart-discount__pill-remove svg-wrapper svg-wrapper--smaller button-unstyled"
+                    aria-label="{{ 'actions.remove_discount' | t: code: discount_code }}"
+                  >
+                    {{- 'icon-filters-close.svg' | inline_asset_content -}}
+                  </button>
+                </li>
+              {% endfor %}
+            </ul>
+          </cart-discount-component>
         {% endcapture %}
-        {% render 'accordion-custom-component', children: cart_discount_accordion_children, class: 'cart-discount' %}
+
+        {% if in_drawer %}
+          <div class="cart-discount cart-discount--inline">
+            {{ cart_discount_content }}
+          </div>
+        {% else %}
+          {% capture cart_discount_accordion_children %}
+            <details
+              {% if disclosure_expanded %}
+                open
+              {% endif %}
+            >
+              <summary class="cart-discount__summary">
+                <span class="cart-discount__label cart-primary-typography">{{ 'content.discount' | t }}</span>
+
+                <span class="cart-totals__icon">
+                  {{- 'icon-plus.svg' | inline_asset_content -}}
+                </span>
+              </summary>
+
+              <div class="details-content">
+                <div id="cart-discount-disclosure">
+                  {{ cart_discount_content }}
+                </div>
+              </div>
+            </details>
+          {% endcapture %}
+          {% render 'accordion-custom-component', children: cart_discount_accordion_children, class: 'cart-discount' %}
+        {% endif %}
       {% endif %}
     </div>
   {% endif %}

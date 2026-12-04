@@ -42,6 +42,7 @@
 
   <theme-drawer
     id="cart-drawer"
+    overlay
     data-skip-node-update
   >
     <dialog
@@ -63,8 +64,14 @@
           class="cart-drawer__inner{% if cart.empty? %} cart-drawer--empty{% endif %}"
           data-hydration-key="cart-drawer-inner"
         >
+          {% capture cart_drawer_flowers %}
+            <div class="cart-drawer__flowers" aria-hidden="true">
+              <img src="{{ 'roselune-roses.webp' | asset_url }}" alt="" width="460" height="308">
+            </div>
+          {% endcapture %}
           {%- if cart.empty? -%}
             <div class="theme-drawer__header">
+              {{ cart_drawer_flowers }}
               <button
                 on:click="#cart-drawer/close"
                 class="theme-drawer__close-button cart-drawer__close-button--empty"
@@ -98,7 +105,8 @@
               title: cart_drawer_title,
               drawer_id: 'cart-drawer',
               heading_id: 'cart-drawer-heading',
-              title_append: cart_badge_html
+              title_append: cart_badge_html,
+              decoration: cart_drawer_flowers
             %}
           {%- endif -%}
 
@@ -115,7 +123,7 @@
                 </scroll-hint>
 
                 <div class="cart-drawer__summary">
-                  {% render 'cart-summary', section_id: 'cart-drawer-section' %}
+                  {% render 'cart-summary', section_id: 'cart-drawer-section', in_drawer: true %}
                 </div>
               </scroll-hint>
             {%- endif -%}
