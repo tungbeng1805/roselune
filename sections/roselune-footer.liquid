@@ -108,15 +108,19 @@
   .roselune-footer-brand .roselune-picture { max-width: 180px; }
   .roselune-footer-brand .roselune-brand-art { width: min(145px, 100%); }
   .roselune-footer-story-wrap { display: grid; gap: 8px; max-width: 38ch; color: #b54865; }
+  .roselune-footer .roselune-footer-story-wrap :is(.roselune-footer-story-heading, .roselune-footer-story, .roselune-footer-story-link) {
+    font-family: "Snell Roundhand", "Segoe Script", "Playfair Display", serif;
+    font-style: italic;
+  }
   .roselune-footer .roselune-footer-story-heading {
-    margin: 0; font-family: var(--roselune-font); font-style: italic; font-weight: 500;
+    margin: 0; font-weight: 500;
     font-size: 1.08rem; letter-spacing: .06em; line-height: 1.3; color: #b54865;
   }
   .roselune-footer .roselune-footer-story {
-    font-family: var(--roselune-font); font-style: italic; font-size: .92rem; line-height: 1.68; color: #b54865;
+    font-size: .92rem; line-height: 1.68; color: #b54865;
   }
   .roselune-footer-story-link, .roselune-footer-account { display: inline-block; font-size: .82rem; letter-spacing: .04em; text-decoration: none; }
-  .roselune-footer-story-link { font-family: var(--roselune-font); font-style: italic; font-size: .88rem; color: #b54865; }
+  .roselune-footer-story-link { font-size: .88rem; color: #b54865; }
   .roselune-footer::before { display: none; }
   .roselune-footer::after { bottom: 0; top: auto; transform: rotate(180deg); }
   .roselune-footer-brand .roselune-wordmark { font-size: clamp(1.5rem, 2.5vw, 2.8rem); }
@@ -176,7 +180,7 @@
       "type": "text",
       "id": "story_heading",
       "label": "Brand story heading",
-      "default": "OUR STORY"
+      "default": "Our Story"
     },
     {
       "type": "textarea",
