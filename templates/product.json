@@ -184,7 +184,7 @@
             "variant_picker_R3rGDr": {
               "type": "variant-picker",
               "settings": {
-                "variant_style": "buttons",
+                "variant_style": "dropdowns",
                 "show_swatches": false,
                 "option_label_text_color": "",
                 "variant_style_class": "default",
@@ -274,7 +274,13 @@
             },
             "product_information_accordion": {
               "type": "product-information-accordion",
-              "settings": {},
+              "settings": {
+                "description_heading": "Description",
+                "size_and_fit_heading": "Size and Fit",
+                "details_and_care_heading": "Details and Care",
+                "shipping_and_returns_heading": "Shipping and Returns",
+                "empty_message": "Information is currently unavailable."
+              },
               "blocks": {}
             }
           },
