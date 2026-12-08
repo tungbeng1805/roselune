@@ -20,7 +20,7 @@
     {% endfor %}
   {% endcapture %}
   <div class="roselune-products">
-    {% render 'roselune-rail', items: cards, s: s %}
+    {% render 'roselune-rail', items: cards, s: s, mobile_product_dots: true %}
   </div>
 {% elsif allow_placeholders %}
   {% if placeholder_set == 'royal' or placeholder_set == 'mother' or placeholder_set == 'accessories' or placeholder_set == 'princess_boutique' %}
@@ -85,7 +85,7 @@
       {% endfor %}
     {% endcapture %}
     <div class="roselune-products">
-      {% render 'roselune-rail', items: cards, s: s %}
+      {% render 'roselune-rail', items: cards, s: s, mobile_product_dots: true %}
     </div>
   {% else %}
     {% liquid
@@ -112,7 +112,7 @@
       {% endfor %}
     {% endcapture %}
     <div class="roselune-products">
-      {% render 'roselune-rail', items: cards, s: s %}
+      {% render 'roselune-rail', items: cards, s: s, mobile_product_dots: true %}
     </div>
   {% endif %}
 {% elsif request.design_mode %}

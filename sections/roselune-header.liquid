@@ -94,6 +94,9 @@
     padding: 0 12px 10px; font: italic clamp(.85rem, 1.35vw, 1.3rem)/1.35 'Snell Roundhand', 'Segoe Script', var(--roselune-serif-font);
   }
   .roselune-header-tagline::before, .roselune-header-tagline::after { content: ''; width: 2.5em; height: 1px; background: currentColor; opacity: .45; }
+  @media (max-width: 749px) {
+    .roselune-header-tagline { display: none; }
+  }
   .roselune-search-end { display: none; }
   .roselune-mast-end, .roselune-mast-end--inline { display: contents; }
   .roselune-header-wrap { z-index: var(--layer-menu-drawer, 9); position: relative; flex: none; }

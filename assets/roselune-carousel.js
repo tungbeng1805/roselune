@@ -8,6 +8,24 @@ class RoseluneRail extends HTMLElement {
     this.prev = this.controls.querySelector('[data-roselune-prev]');
     this.next = this.controls.querySelector('[data-roselune-next]');
     this.output = this.controls.querySelector('output');
+    this.dots = this.controls.querySelector('.roselune-rail-dots');
+    if (this.dots) {
+      this.pageSize = Number(this.dots.dataset.columns) || 1;
+      const pages = Math.ceil(this.track.children.length / this.pageSize);
+      const buttons = Array.from({ length: pages }, (_, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', this.track.id);
+        button.setAttribute('aria-label', this.dots.dataset.label.replace('[index]', String(index + 1)).replace('[total]', String(pages)));
+        button.addEventListener('click', () => {
+          const offset = Math.min(index * this.pageSize * this.step, this.track.scrollWidth - this.track.clientWidth);
+          this.track.scrollTo({ left: getComputedStyle(this.track).direction === 'rtl' ? -offset : offset,
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        }, options);
+        return button;
+      });
+      this.dots.replaceChildren(...buttons);
+    }
     this.prev?.addEventListener('click', () => this.move(-1), options);
     this.next?.addEventListener('click', () => this.move(1), options);
     this.track.addEventListener('keydown', event => {
@@ -33,6 +51,13 @@ class RoseluneRail extends HTMLElement {
     this.controls.hidden = distance <= 2 || !this.controls.children.length;
     if (this.prev) this.prev.disabled = offset <= 2;
     if (this.next) this.next.disabled = offset >= distance - 2;
+    if (this.dots && this.step > 0) {
+      const last = this.dots.childElementCount - 1;
+      const page = offset >= distance - 2 ? last : Math.round(offset / (this.step * this.pageSize));
+      Array.from(this.dots.children).forEach((button, index) => {
+        button.setAttribute('aria-current', String(index === page));
+      });
+    }
     if (this.output && this.step > 0) {
       const total = Math.round(distance / this.step) + 1;
       this.output.textContent = (Math.min(total, Math.round(offset / this.step) + 1)) + ' / ' + total;

@@ -44,11 +44,11 @@
             "slideshow_mobile_controls_style": "dots",
             "thumbnail_position": "left",
             "thumbnail_width": 64,
-            "thumbnail_radius": 8,
+            "thumbnail_radius": 0,
             "aspect_ratio": "3 / 4",
-            "constrain_to_viewport": true,
+            "constrain_to_viewport": false,
             "media_fit": "cover",
-            "media_radius": 14,
+            "media_radius": 0,
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
@@ -131,7 +131,7 @@
                   "type": "text",
                   "name": "t:names.product_title",
                   "settings": {
-                    "text": "<h1><strong>{{ closest.product.title }}</strong></h1>",
+                    "text": "<h1>{{ closest.product.title }}</h1>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -214,6 +214,7 @@
               "type": "buy-buttons",
               "settings": {
                 "stacking": true,
+                "show_accelerated_checkout": false,
                 "text_color": "",
                 "show_pickup_availability": false,
                 "show_physical_stores": true,
@@ -271,30 +272,9 @@
               },
               "block_order": []
             },
-            "text_aEtTtq": {
-              "type": "text",
-              "name": "t:names.product_description",
-              "settings": {
-                "text": "{{ closest.product.description }}",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
+            "product_information_accordion": {
+              "type": "product-information-accordion",
+              "settings": {},
               "blocks": {}
             }
           },
@@ -302,7 +282,7 @@
             "group_icgrde",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
-            "text_aEtTtq"
+            "product_information_accordion"
           ]
         }
       },

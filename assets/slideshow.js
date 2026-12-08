@@ -90,6 +90,7 @@ class SlideshowViewportObserver {
  * @property {HTMLElement} [current]
  * @property {HTMLElement[]} [thumbnails]
  * @property {HTMLElement[]} [dots]
+ * @property {HTMLElement[]} [mobileProductDots]
  * @property {HTMLButtonElement} [previous]
  * @property {HTMLButtonElement} [next]
  *
@@ -424,7 +425,7 @@ export class Slideshow extends Component {
    * @type {number}
    */
   set current(value) {
-    const { current, thumbnails, dots, slides, previous, next } = this.refs;
+    const { current, thumbnails, dots, mobileProductDots, slides, previous, next } = this.refs;
 
     this.#current = value;
 
@@ -432,6 +433,15 @@ export class Slideshow extends Component {
 
     for (const controls of [thumbnails, dots]) {
       controls?.forEach((el, i) => el.setAttribute('aria-selected', `${i === value}`));
+    }
+
+    if (mobileProductDots) {
+      const visibleCount = 6;
+      const start = Math.max(0, Math.min(value - 2, mobileProductDots.length - visibleCount));
+      mobileProductDots.forEach((dot, index) => {
+        dot.setAttribute('aria-selected', String(index === value));
+        dot.parentElement?.toggleAttribute('hidden', index < start || index >= start + visibleCount);
+      });
     }
 
     if (previous) previous.disabled = Boolean(!this.infinite && value === 0);

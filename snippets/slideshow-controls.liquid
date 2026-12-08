@@ -1,7 +1,7 @@
 {%- doc -%}
   Renders controls for a slider component
 
-  @param {string} [style] - { 'dots' | 'counter' | 'thumbnails' | 'none' } The display style of the controls
+  @param {string} [style] - { 'dots' | 'mobile-product-dots' | 'counter' | 'thumbnails' | 'none' } The display style of the controls
   @param {boolean} [autoplay] - Whether the controls will display an autoplay option
   @param {number} [item_count] - The total number of slides
   @param {boolean} [show_arrows] - Whether the controls will display arrows
@@ -156,16 +156,16 @@
         <div class="slideshow-controls__counter">
           <span ref="current">1</span><span class="slash">/</span>{{ item_count -}}
         </div>
-      {% when 'dots' %}
-        <ol class="slideshow-controls__{{ style }}">
+      {% when 'dots', 'mobile-product-dots' %}
+        <ol class="slideshow-controls__dots">
           {% for i in (1..item_count) %}
-            <li>
+            <li{% if style == 'mobile-product-dots' and i > 6 %} hidden{% endif %}>
               <button
                 class="slideshow-control button button-unstyled"
                 style="animation-timeline: --slide-{{ forloop.index0 }}"
                 aria-label="{{ 'accessibility.slide_status' | t: index: forloop.index, length: forloop.length }}"
                 on:click="/select/{{ forloop.index0 }}"
-                ref="dots[]"
+                ref="{% if style == 'mobile-product-dots' %}mobileProductDots[]{% else %}dots[]{% endif %}"
                 {% if forloop.first %}
                   aria-selected="true"
                 {% endif %}

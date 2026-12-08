@@ -47,7 +47,7 @@
 {% if cards != blank or request.design_mode or s.button_url != blank %}
   <div class="roselune-section"><div class="roselune-inner roselune-gallery roselune-gallery--{{ s.intro_layout }}">
     {% render 'roselune-intro', s: s, center: true %}
-    {% if cards != blank %}{% render 'roselune-rail', items: cards, s: s %}
+    {% if cards != blank %}{% render 'roselune-rail', items: cards, s: s, mobile_carousel: true %}
     {% elsif request.design_mode %}<p class="roselune-editor-note">Add a gallery item and choose a customer photo or film.</p>{% endif %}
   </div></div>
 {% endif %}

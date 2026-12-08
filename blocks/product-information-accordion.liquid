@@ -1,0 +1,125 @@
+{%- assign product = closest.product -%}
+{%- assign block_settings = block.settings -%}
+{%- assign rows = 'description,size_and_fit,details_and_care,shipping_and_returns' | split: ',' -%}
+
+<div class="product-info-accordion" {{ block.shopify_attributes }}>
+  {% for row in rows %}
+    {% capture row_content %}
+      {% case row %}
+        {% when 'description' %}
+          {% assign heading = block_settings.description_heading %}
+          {{ product.description }}
+        {% when 'size_and_fit' %}
+          {% assign heading = block_settings.size_and_fit_heading %}
+          {% if product.metafields.custom.size_and_fit.value != blank %}
+            {{ product.metafields.custom.size_and_fit | metafield_tag }}
+          {% endif %}
+        {% when 'details_and_care' %}
+          {% assign heading = block_settings.details_and_care_heading %}
+          {% if product.metafields.custom.details_and_care.value != blank %}
+            {{ product.metafields.custom.details_and_care | metafield_tag }}
+          {% endif %}
+        {% when 'shipping_and_returns' %}
+          {% assign heading = block_settings.shipping_and_returns_heading %}
+          {% if product.metafields.custom.shipping_and_returns.value != blank %}
+            {{ product.metafields.custom.shipping_and_returns | metafield_tag }}
+          {% else %}
+            {% if shop.shipping_policy.body != blank %}
+              <p><a href="{{ shop.shipping_policy.url | escape }}">{{ shop.shipping_policy.title | escape }}</a></p>
+            {% endif %}
+            {% if shop.refund_policy.body != blank %}
+              <p><a href="{{ shop.refund_policy.url | escape }}">{{ shop.refund_policy.title | escape }}</a></p>
+            {% endif %}
+          {% endif %}
+      {% endcase %}
+    {% endcapture %}
+    {% capture accordion_content %}
+      <details class="product-info-accordion__row">
+        <summary class="product-info-accordion__heading">
+          {{ heading | escape }}
+          <span class="svg-wrapper icon-plus" aria-hidden="true">
+            {{- 'icon-plus.svg' | inline_asset_content -}}
+          </span>
+        </summary>
+        <div class="details-content product-info-accordion__content rte">
+          {% if row_content == blank %}
+            <p>{{ block_settings.empty_message | escape }}</p>
+          {% else %}
+            {{ row_content }}
+          {% endif %}
+        </div>
+      </details>
+    {% endcapture %}
+    {% render 'accordion-custom-component', children: accordion_content %}
+  {% endfor %}
+</div>
+
+{% stylesheet %}
+  .product-info-accordion {
+    --divider-color: color-mix(in srgb, var(--color-border) 55%, transparent);
+    width: 100%;
+    border-block-start: 1px solid var(--divider-color);
+  }
+
+  .product-info-accordion__row {
+    border-block-end: 1px solid var(--divider-color);
+  }
+
+  .product-info-accordion__heading {
+    min-height: 50px;
+    gap: 12px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .product-info-accordion__content {
+    padding-block-end: var(--padding-sm);
+    overflow-wrap: anywhere;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product information rows",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "description_heading",
+      "label": "Description heading",
+      "default": "Description"
+    },
+    {
+      "type": "text",
+      "id": "size_and_fit_heading",
+      "label": "Size and fit heading",
+      "default": "Size and Fit"
+    },
+    {
+      "type": "text",
+      "id": "details_and_care_heading",
+      "label": "Details and care heading",
+      "default": "Details and Care"
+    },
+    {
+      "type": "text",
+      "id": "shipping_and_returns_heading",
+      "label": "Shipping and returns heading",
+      "default": "Shipping and Returns"
+    },
+    {
+      "type": "text",
+      "id": "empty_message",
+      "label": "Message when information is unavailable",
+      "default": "Information is currently unavailable."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product information rows"
+    }
+  ]
+}
+{% endschema %}

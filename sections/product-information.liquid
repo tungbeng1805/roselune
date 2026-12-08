@@ -184,6 +184,11 @@
 %}
 
 {% stylesheet %}
+  .product-information-section .product-information.section--page-width {
+    --page-content-width: 1200px;
+    --page-width: calc(var(--page-content-width) + var(--page-margin) * 2);
+  }
+
   .sticky-add-to-cart__bar {
     position: fixed;
     bottom: max(20px, var(--safe-area-inset-bottom));
@@ -375,6 +380,7 @@
 {% schema %}
 {
   "name": "t:names.product_information",
+  "class": "product-information-section",
   "blocks": [
     {
       "type": "@theme"
