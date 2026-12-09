@@ -631,6 +631,8 @@ export class Slideshow extends Component {
     const slide = this.slides?.[index];
     if (!slide) return;
 
+    this.#centerSelectedThumbnail(index);
+
     this.dispatchEvent(
       new SlideshowSelectEvent({
         index,

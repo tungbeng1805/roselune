@@ -162,7 +162,8 @@ export class ZoomDialog extends Component {
       this.closest('media-gallery')
     );
 
-    const slideshowActive = mediaGallery?.presentation === 'carousel';
+    const slideshowActive =
+      mediaGallery?.presentation === 'carousel' || Boolean(mediaGallery?.slideshow?.getClientRects().length);
 
     const slide = slideshowActive ? mediaGallery.slideshow?.slides?.[activeIndex] : mediaGallery?.media?.[activeIndex];
 

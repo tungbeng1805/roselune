@@ -1,5 +1,10 @@
 /* ROSELUNE Style 2 — Soft Silk & Champagne for Collection, Product, Cart & Mobile */
 
+/* Search popup */
+.search-modal .resource-card[data-resource-type='product'] .resource-card__title {
+  color: #752b36;
+}
+
 /* Collection Page */
 .template-collection :is(
   .facets--horizontal .facets__summary,
