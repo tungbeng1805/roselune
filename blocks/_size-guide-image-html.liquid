@@ -1,0 +1,32 @@
+{%- render 'size-guide-entry', block: block, product_resource: closest.product -%}
+
+{% schema %}
+{
+  "name": "Size guide image and HTML",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Key",
+      "info": "Enter the value from the product metafield custom.size_guide."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "liquid",
+      "id": "html",
+      "label": "Custom HTML"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS"
+    }
+  ],
+  "presets": [{ "name": "Size guide image and HTML" }]
+}
+{% endschema %}

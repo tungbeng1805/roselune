@@ -1,0 +1,24 @@
+{%- doc -%}
+  Renders a Size guide block when its key matches the product's size guide metafield.
+
+  @param {object} block - The Size guide block.
+  @param {object} product_resource - The product displayed by the variant picker.
+{%- enddoc -%}
+
+{%- liquid
+  assign product_key = product_resource.metafields.custom.size_guide.value | strip | downcase
+  assign entry_key = block.settings.title | strip | downcase
+  assign entry_html = block.settings.html | strip
+-%}
+
+{%- if product_key != blank and product_key == entry_key -%}
+  {%- if block.settings.image != blank or entry_html != blank -%}
+    <div class="roselune-size-guide-dialog__entry" {{ block.shopify_attributes }}>
+      {%- render 'size-guide-content',
+        image: block.settings.image,
+        html: entry_html,
+        custom_css: block.settings.custom_css
+      -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}

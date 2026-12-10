@@ -1,0 +1,30 @@
+{%- doc -%}
+  Renders the configured content of a Size guide.
+
+  @param {image} [image] - The chart image.
+  @param {string} [html] - The HTML content.
+  @param {string} [custom_css] - The CSS for the HTML content.
+  @param {string} [image_alt] - The fallback alt text for the chart image.
+{%- enddoc -%}
+
+{%- if image != blank -%}
+  <div class="roselune-size-guide-dialog__image">
+    {%- assign alt_text = image.alt | default: image_alt | default: 'Size Guide' -%}
+    {{
+      image
+      | image_url: width: 1400
+      | image_tag:
+        loading: 'lazy',
+        widths: '480, 750, 1080, 1400',
+        sizes: '(max-width: 749px) 92vw, 680px',
+        alt: alt_text
+    }}
+  </div>
+{%- endif -%}
+
+{%- if html != blank -%}
+  {%- if custom_css != blank -%}
+    <style>{{ custom_css }}</style>
+  {%- endif -%}
+  <div class="roselune-size-guide-dialog__custom">{{ html }}</div>
+{%- endif -%}

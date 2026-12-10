@@ -5,6 +5,8 @@
   @param {object} [block] - The block object
   @param {object} section - The section object.
   @param {object} product - The current product object (used to determine selected variant state).
+  @param {string} [size_guide_key] - The normalized size guide key from the product metafield.
+  @param {string} [size_guide_content] - The rendered Size guide blocks matching the key.
 {%- enddoc -%}
 
 {% assign block_settings = block.settings %}
@@ -23,10 +25,36 @@
   endif
   assign fieldset_index = 0
   assign size_guide_target = block_settings.size_guide_option_name | default: 'Size' | downcase | strip
+  assign size_guide_dialog_id = 'SizeGuideModal-' | append: section.id | append: '-' | append: block.id | append: '-' | append: product_resource.id
+  assign size_guide_available = block_settings.enable_size_guide
+  if size_guide_key != blank and size_guide_content == blank
+    assign size_guide_available = false
+  endif
   assign size_guide_rendered = false
 %}
 
 {% unless product_resource.has_only_default_variant %}
+  {%- capture size_guide_trigger -%}
+    {%- if size_guide_available -%}
+      <button
+        type="button"
+        class="button-unstyled roselune-size-guide-trigger"
+        on:click="#{{ size_guide_dialog_id }}-component/showDialog"
+        aria-haspopup="dialog"
+        aria-controls="{{ size_guide_dialog_id }}"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
+          <path d="m14.5 12.5 2-2" />
+          <path d="m11.5 9.5 2-2" />
+          <path d="m8.5 6.5 2-2" />
+          <path d="m17.5 15.5 2-2" />
+        </svg>
+        <span>{{ block_settings.size_guide_label | default: 'Size guide' | escape }}</span>
+      </button>
+    {%- endif -%}
+  {%- endcapture -%}
+
   {% if has_custom_variant_buttons %}
     {% render 'variant-button-custom-styles', block_settings: block_settings, block_id: block.id %}
   {% endif %}
@@ -76,9 +104,11 @@
 
           assign option_name_key = product_option.name | downcase | strip
           assign show_size_guide_here = false
-          if block_settings.enable_size_guide and option_name_key == size_guide_target
-            assign show_size_guide_here = true
-            assign size_guide_rendered = true
+          if size_guide_available
+            if option_name_key == size_guide_target or product_resource.options_with_values.size == 1 and option_name_key == 'color'
+              assign show_size_guide_here = true
+              assign size_guide_rendered = true
+            endif
           endif
         -%}
 
@@ -97,22 +127,7 @@
                   {{- product_option.selected_value -}}
                 </span>
               </span>
-              {%- if show_size_guide_here -%}
-                <button
-                  type="button"
-                  class="button-unstyled roselune-size-guide-trigger"
-                  data-size-guide-open="SizeGuideModal-{{ block.id }}"
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
-                    <path d="m14.5 12.5 2-2" />
-                    <path d="m11.5 9.5 2-2" />
-                    <path d="m8.5 6.5 2-2" />
-                    <path d="m17.5 15.5 2-2" />
-                  </svg>
-                  <span>{{ block_settings.size_guide_label | default: 'Size guide' | escape }}</span>
-                </button>
-              {%- endif -%}
+              {%- if show_size_guide_here -%}{{ size_guide_trigger }}{%- endif -%}
             </div>
           </div>
         {%- elsif variant_style == 'swatch' or block_settings.variant_style == 'buttons' -%}
@@ -129,22 +144,7 @@
                   <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
                 {%- endif %}
               </span>
-              {%- if show_size_guide_here -%}
-                <button
-                  type="button"
-                  class="button-unstyled roselune-size-guide-trigger"
-                  data-size-guide-open="SizeGuideModal-{{ block.id }}"
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
-                    <path d="m14.5 12.5 2-2" />
-                    <path d="m11.5 9.5 2-2" />
-                    <path d="m8.5 6.5 2-2" />
-                    <path d="m17.5 15.5 2-2" />
-                  </svg>
-                  <span>{{ block_settings.size_guide_label | default: 'Size guide' | escape }}</span>
-                </button>
-              {%- endif -%}
+              {%- if show_size_guide_here -%}{{ size_guide_trigger }}{%- endif -%}
             </legend>
             {%- for product_option_value in product_option.values -%}
               {% if product_option_value.size > longest_value and option_id_attribute %}
@@ -239,22 +239,7 @@
           <div class="variant-option variant-option--dropdowns">
             <div class="variant-option__header{% if show_size_guide_here %} variant-option__header--with-guide{% endif %}">
               <label for="Option-{{ block.id }}-{{ forloop.index0 }}">{{ product_option.name | escape }}</label>
-              {%- if show_size_guide_here -%}
-                <button
-                  type="button"
-                  class="button-unstyled roselune-size-guide-trigger"
-                  data-size-guide-open="SizeGuideModal-{{ block.id }}"
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
-                    <path d="m14.5 12.5 2-2" />
-                    <path d="m11.5 9.5 2-2" />
-                    <path d="m8.5 6.5 2-2" />
-                    <path d="m17.5 15.5 2-2" />
-                  </svg>
-                  <span>{{ block_settings.size_guide_label | default: 'Size guide' | escape }}</span>
-                </button>
-              {%- endif -%}
+              {%- if show_size_guide_here -%}{{ size_guide_trigger }}{%- endif -%}
             </div>
             <div
               class="variant-option__select-wrapper"
@@ -306,304 +291,256 @@
         {{ product_resource.selected_or_first_available_variant | json }}
       </script>
     </form>
+
+    {%- if size_guide_rendered -%}
+      <dialog-component id="{{ size_guide_dialog_id }}-component" data-size-guide-dialog>
+        <dialog
+          ref="dialog"
+          id="{{ size_guide_dialog_id }}"
+          class="roselune-size-guide-dialog"
+          aria-labelledby="{{ size_guide_dialog_id }}-title"
+        >
+          <div class="roselune-size-guide-dialog__inner">
+            <header class="roselune-size-guide-dialog__header">
+              <h2 id="{{ size_guide_dialog_id }}-title" class="roselune-size-guide-dialog__title">
+                {{ block_settings.size_guide_title | default: 'Size Guide' | escape }}
+              </h2>
+              <button
+                type="button"
+                class="button-unstyled roselune-size-guide-dialog__close"
+                on:click="/closeDialog"
+                aria-label="{{ 'actions.close' | t | default: 'Close' }}"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </header>
+            <div class="roselune-size-guide-dialog__body">
+              {%- if size_guide_content != blank -%}
+                {{ size_guide_content }}
+              {%- else -%}
+                {%- liquid
+                  # Products with no key use the saved default guide.
+                  assign sg_type = block_settings.size_guide_type | default: 'image'
+                  assign default_guide_image = ''
+                  assign default_guide_html = ''
+                  if sg_type != 'html'
+                    assign default_guide_image = block_settings.size_guide_image
+                  endif
+                  if sg_type != 'image'
+                    assign default_guide_html = block_settings.size_guide_html
+                  endif
+                -%}
+                {%- if default_guide_image != blank or default_guide_html != blank -%}
+                  {%- render 'size-guide-content',
+                    image: default_guide_image,
+                    html: default_guide_html,
+                    custom_css: block_settings.size_guide_css,
+                    image_alt: block_settings.size_guide_title
+                  -%}
+                {%- else -%}
+                  <div class="roselune-size-guide-dialog__fallback">
+                    <table class="roselune-size-guide-table">
+                      <thead>
+                        <tr>
+                          <th>Size</th>
+                          <th>Height (cm)</th>
+                          <th>Chest (cm)</th>
+                          <th>Waist (cm)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><strong>S</strong></td><td>95–105</td><td>56–58</td><td>52–54</td></tr>
+                        <tr><td><strong>M</strong></td><td>105–115</td><td>58–62</td><td>54–56</td></tr>
+                        <tr><td><strong>L</strong></td><td>115–125</td><td>62–66</td><td>56–58</td></tr>
+                        <tr><td><strong>XL</strong></td><td>125–135</td><td>66–70</td><td>58–62</td></tr>
+                        <tr><td><strong>XXL</strong></td><td>135–145</td><td>70–74</td><td>62–66</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
+            </div>
+          </div>
+        </dialog>
+      </dialog-component>
+    {%- endif -%}
   </variant-picker>
-
-  {%- if size_guide_rendered -%}
-    <dialog
-      id="SizeGuideModal-{{ block.id }}"
-      class="roselune-size-guide-dialog"
-      aria-labelledby="SizeGuideTitle-{{ block.id }}"
-    >
-      <div class="roselune-size-guide-dialog__inner">
-        <header class="roselune-size-guide-dialog__header">
-          <h2 id="SizeGuideTitle-{{ block.id }}" class="roselune-size-guide-dialog__title">
-            {{ block_settings.size_guide_title | default: 'Size Guide' | escape }}
-          </h2>
-          <button
-            type="button"
-            class="button-unstyled roselune-size-guide-dialog__close"
-            data-size-guide-close
-            aria-label="{{ 'actions.close' | t | default: 'Close' }}"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </button>
-        </header>
-        <div class="roselune-size-guide-dialog__body">
-          {%- liquid
-            assign sg_type = block_settings.size_guide_type | default: 'image'
-            assign has_sg_image = false
-            assign has_sg_html = false
-            if block_settings.size_guide_image != blank and sg_type != 'html'
-              assign has_sg_image = true
-            endif
-            if block_settings.size_guide_html != blank and sg_type != 'image'
-              assign has_sg_html = true
-            endif
-          -%}
-
-          {%- if has_sg_image -%}
-            <div class="roselune-size-guide-dialog__image">
-              {{
-                block_settings.size_guide_image
-                | image_url: width: 1400
-                | image_tag:
-                  loading: 'lazy',
-                  widths: '480, 750, 1080, 1400',
-                  sizes: '(max-width: 749px) 92vw, 680px',
-                  alt: block_settings.size_guide_title | default: 'Size Guide' | escape
-              }}
-            </div>
-          {%- endif -%}
-
-          {%- if has_sg_html -%}
-            {%- if block_settings.size_guide_css != blank -%}
-              <style>
-                {{ block_settings.size_guide_css }}
-              </style>
-            {%- endif -%}
-            <div class="roselune-size-guide-dialog__custom">
-              {{ block_settings.size_guide_html }}
-            </div>
-          {%- endif -%}
-
-          {%- unless has_sg_image or has_sg_html -%}
-            <div class="roselune-size-guide-dialog__fallback">
-              <table class="roselune-size-guide-table">
-                <thead>
-                  <tr>
-                    <th>Size</th>
-                    <th>Height (cm)</th>
-                    <th>Chest (cm)</th>
-                    <th>Waist (cm)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>S</strong></td><td>95–105</td><td>56–58</td><td>52–54</td></tr>
-                  <tr><td><strong>M</strong></td><td>105–115</td><td>58–62</td><td>54–56</td></tr>
-                  <tr><td><strong>L</strong></td><td>115–125</td><td>62–66</td><td>56–58</td></tr>
-                  <tr><td><strong>XL</strong></td><td>125–135</td><td>66–70</td><td>58–62</td></tr>
-                  <tr><td><strong>XXL</strong></td><td>135–145</td><td>70–74</td><td>62–66</td></tr>
-                </tbody>
-              </table>
-            </div>
-          {%- endunless -%}
-        </div>
-      </div>
-    </dialog>
-
-    <style>
-      .variant-option__legend--with-guide,
-      .variant-option__header--with-guide {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        width: 100%;
-      }
-
-      .roselune-size-guide-trigger {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 0.85rem;
-        font-weight: 400;
-        color: var(--variant-option-label-color, #581e25);
-        cursor: pointer;
-        padding: 2px 0;
-        margin-left: auto;
-        white-space: nowrap;
-      }
-
-      .roselune-size-guide-trigger::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 0;
-        height: 1px;
-        background: currentColor;
-        transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        pointer-events: none;
-      }
-
-      .roselune-size-guide-trigger:is(:hover, :focus-visible)::after {
-        width: 100%;
-      }
-
-      .roselune-size-guide-dialog {
-        width: min(92vw, 720px);
-        max-width: 720px;
-        max-height: 88vh;
-        margin: auto;
-        padding: 0;
-        border: 1px solid #e5c8c1;
-        border-radius: 16px;
-        background: #fcf8f5;
-        color: #543338;
-        box-shadow: 0 24px 60px rgba(48, 19, 25, 0.22);
-        overflow: hidden;
-      }
-
-      .roselune-size-guide-dialog::backdrop {
-        background: rgba(48, 19, 25, 0.45);
-        backdrop-filter: blur(3px);
-      }
-
-      .roselune-size-guide-dialog[open] {
-        display: flex;
-        flex-direction: column;
-        animation: roselune-sg-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      @keyframes roselune-sg-in {
-        from {
-          opacity: 0;
-          transform: translateY(8px) scale(0.98);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
-
-      .roselune-size-guide-dialog__inner {
-        display: flex;
-        flex-direction: column;
-        max-height: 88vh;
-        width: 100%;
-      }
-
-      .roselune-size-guide-dialog__header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 16px 22px;
-        border-bottom: 1px solid rgba(117, 43, 54, 0.12);
-        background: #fcf4ef;
-      }
-
-      .roselune-size-guide-dialog__title {
-        margin: 0;
-        font-family: var(--font-heading--family, 'Inter', sans-serif);
-        font-size: 1.05rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: #581e25;
-      }
-
-      .roselune-size-guide-dialog__close {
-        width: 34px;
-        height: 34px;
-        border-radius: 999px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        color: #581e25;
-        cursor: pointer;
-        transition: background-color 0.2s ease;
-      }
-
-      .roselune-size-guide-dialog__close:hover,
-      .roselune-size-guide-dialog__close:focus-visible {
-        background: rgba(88, 30, 37, 0.08);
-      }
-
-      .roselune-size-guide-dialog__body {
-        padding: 20px 22px 24px;
-        overflow-y: auto;
-        display: grid;
-        gap: 16px;
-      }
-
-      .roselune-size-guide-dialog__image img {
-        display: block;
-        width: 100%;
-        height: auto;
-        border-radius: 10px;
-      }
-
-      .roselune-size-guide-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.88rem;
-        background: #ffffff;
-        border-radius: 10px;
-        overflow: hidden;
-      }
-
-      .roselune-size-guide-table th {
-        background: #f9eff0;
-        color: #581e25;
-        padding: 12px 14px;
-        text-align: left;
-        font-size: 0.75rem;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-      }
-
-      .roselune-size-guide-table td {
-        padding: 11px 14px;
-        border-top: 1px solid #efe4e1;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .roselune-size-guide-trigger::after,
-        .roselune-size-guide-dialog[open] {
-          transition: none;
-          animation: none;
-        }
-      }
-    </style>
-
-    <script>
-      (function () {
-        function initSizeGuideDialogs() {
-          document.querySelectorAll('[data-size-guide-open]').forEach(function (trigger) {
-            if (trigger.dataset.sgInit === 'true') return;
-            trigger.dataset.sgInit = 'true';
-
-            trigger.addEventListener('click', function () {
-              const dialog = document.getElementById(trigger.dataset.sizeGuideOpen);
-              if (dialog && typeof dialog.showModal === 'function') {
-                dialog.showModal();
-              }
-            });
-          });
-
-          document.querySelectorAll('.roselune-size-guide-dialog').forEach(function (dialog) {
-            if (dialog.dataset.sgDialogInit === 'true') return;
-            dialog.dataset.sgDialogInit = 'true';
-
-            const closeBtn = dialog.querySelector('[data-size-guide-close]');
-            if (closeBtn) {
-              closeBtn.addEventListener('click', function () {
-                dialog.close();
-              });
-            }
-
-            dialog.addEventListener('click', function (event) {
-              if (event.target === dialog) {
-                dialog.close();
-              }
-            });
-          });
-        }
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initSizeGuideDialogs);
-        } else {
-          initSizeGuideDialogs();
-        }
-        document.addEventListener('shopify:section:load', initSizeGuideDialogs);
-      })();
-    </script>
-  {%- endif -%}
 {% endunless %}
+
+{% stylesheet %}
+  .variant-option__legend--with-guide,
+  .variant-option__header--with-guide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .roselune-size-guide-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--variant-option-label-color, #581e25);
+    cursor: pointer;
+    padding: 2px 0;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .roselune-size-guide-trigger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    pointer-events: none;
+  }
+
+  .roselune-size-guide-trigger:is(:hover, :focus-visible)::after {
+    width: 100%;
+  }
+
+  .roselune-size-guide-dialog {
+    width: min(92vw, 720px);
+    max-width: 720px;
+    max-height: 88vh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #e5c8c1;
+    border-radius: 16px;
+    background: #fcf8f5;
+    color: #543338;
+    box-shadow: 0 24px 60px rgba(48, 19, 25, 0.22);
+    overflow: hidden;
+  }
+
+  .roselune-size-guide-dialog::backdrop {
+    background: rgba(48, 19, 25, 0.45);
+    backdrop-filter: blur(3px);
+  }
+
+  .roselune-size-guide-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation: roselune-sg-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes roselune-sg-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .roselune-size-guide-dialog__inner {
+    display: flex;
+    flex-direction: column;
+    max-height: 88vh;
+    width: 100%;
+  }
+
+  .roselune-size-guide-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 22px;
+    border-bottom: 1px solid rgba(117, 43, 54, 0.12);
+    background: #fcf4ef;
+  }
+
+  .roselune-size-guide-dialog__title {
+    margin: 0;
+    font-family: var(--font-heading--family, 'Inter', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #581e25;
+  }
+
+  .roselune-size-guide-dialog__close {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #581e25;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .roselune-size-guide-dialog__close:hover,
+  .roselune-size-guide-dialog__close:focus-visible {
+    background: rgba(88, 30, 37, 0.08);
+  }
+
+  .roselune-size-guide-dialog__body {
+    padding: 20px 22px 24px;
+    overflow-y: auto;
+    display: grid;
+    gap: 16px;
+  }
+
+  .roselune-size-guide-dialog__entry {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .roselune-size-guide-dialog__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .roselune-size-guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .roselune-size-guide-table th {
+    background: #f9eff0;
+    color: #581e25;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .roselune-size-guide-table td {
+    padding: 11px 14px;
+    border-top: 1px solid #efe4e1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .roselune-size-guide-trigger::after,
+    .roselune-size-guide-dialog[open] {
+      transition: none;
+      animation: none;
+    }
+  }
+{% endstylesheet %}
 
 {% render 'swatch-styles' %}
 {% render 'variant-picker-styles' %}

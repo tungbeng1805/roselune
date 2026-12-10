@@ -1,0 +1,22 @@
+{%- render 'size-guide-entry', block: block, product_resource: closest.product -%}
+
+{% schema %}
+{
+  "name": "Size guide image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Key",
+      "info": "Enter the value from the product metafield custom.size_guide."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+  "presets": [{ "name": "Size guide image" }]
+}
+{% endschema %}

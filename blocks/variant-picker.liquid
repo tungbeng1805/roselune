@@ -8,13 +8,31 @@
 -%}
 
 {% unless product_resource == blank %}
-  {% render 'variant-main-picker', product_resource: product_resource, section: section, product: product %}
+  {%- assign size_guide_key = product_resource.metafields.custom.size_guide.value | strip | downcase -%}
+  {%- capture size_guide_content -%}
+    {%- if block.settings.enable_size_guide and size_guide_key != blank -%}
+      {%- content_for 'blocks', closest.product: product_resource -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  {% render 'variant-main-picker',
+    product_resource: product_resource,
+    block: block,
+    section: section,
+    product: product,
+    size_guide_key: size_guide_key,
+    size_guide_content: size_guide_content
+  %}
 {% endunless %}
 
 {% schema %}
 {
   "name": "t:names.product_variant_picker",
   "tag": null,
+  "blocks": [
+    { "type": "_size-guide-image" },
+    { "type": "_size-guide-html" },
+    { "type": "_size-guide-image-html" }
+  ],
   "settings": [
     {
       "type": "header",
@@ -156,7 +174,7 @@
       "id": "size_guide_option_name",
       "label": "Target option name",
       "default": "Size",
-      "info": "Option label where the Size guide link appears (e.g. Size)",
+      "info": "Option label where the Size guide link appears (e.g. Size). For products with only a Color option, the link appears next to Color.",
       "visible_if": "{{ block.settings.enable_size_guide }}"
     },
     {
@@ -171,6 +189,11 @@
       "id": "size_guide_title",
       "label": "Popup title",
       "default": "Size Guide",
+      "visible_if": "{{ block.settings.enable_size_guide }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add a Size guide block for each key in the product metafield custom.size_guide.",
       "visible_if": "{{ block.settings.enable_size_guide }}"
     },
     {
@@ -192,27 +215,27 @@
         }
       ],
       "default": "image",
-      "visible_if": "{{ block.settings.enable_size_guide }}"
+      "visible_if": "{{ false }}"
     },
     {
       "type": "image_picker",
       "id": "size_guide_image",
       "label": "Size guide image",
-      "visible_if": "{{ block.settings.enable_size_guide and block.settings.size_guide_type != 'html' }}"
+      "visible_if": "{{ false }}"
     },
     {
       "type": "liquid",
       "id": "size_guide_html",
       "label": "Custom HTML",
       "info": "Enter custom HTML for the size guide table or content.",
-      "visible_if": "{{ block.settings.enable_size_guide and block.settings.size_guide_type != 'image' }}"
+      "visible_if": "{{ false }}"
     },
     {
       "type": "textarea",
       "id": "size_guide_css",
       "label": "Custom CSS",
       "info": "Optional CSS styles for your custom HTML.",
-      "visible_if": "{{ block.settings.enable_size_guide and block.settings.size_guide_type != 'image' }}"
+      "visible_if": "{{ false }}"
     },
     {
       "type": "header",
