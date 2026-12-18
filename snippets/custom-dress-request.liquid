@@ -1,0 +1,129 @@
+{%- doc -%}
+  @param {product} product - Product being customized.
+  @param {string} block_id - Buy buttons block ID.
+{%- enddoc -%}
+{% assign request_id = 'CustomDress-' | append: block_id %}
+{% form 'contact', id: request_id, class: 'custom-dress' %}
+  <details {% if form.errors or form.posted_successfully? %}open{% endif %}>
+    <summary>
+      <svg width="26" height="28" viewBox="0 0 28 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 3h3q2 5 4 0h3l-2 9q5 4 8 15H3q3-11 8-15zM11 12h6M10 9h8"/>
+      </svg>
+      <strong>Custom Dress</strong>
+      <small>Need a perfect fit? Send us your measurements.</small>
+      <span aria-hidden="true"></span>
+    </summary>
+    <div class="custom-dress__fields">
+      {% if form.posted_successfully? %}
+        <div role="status">{{ 'blocks.contact_form.post_success' | t }}</div>
+      {% else %}
+        {% if form.errors %}
+          <div role="alert">{{ form.errors | default_errors }}</div>
+        {% endif %}
+        <input type="hidden" name="contact[Product]" value="{{ product.title | escape }} — {{ shop.url }}{{ product.url | escape }}">
+        <label>
+          Email <b aria-hidden="true">*</b>
+          <input type="email" name="contact[email]" autocomplete="email" required placeholder="Enter your email"
+            value="{{ form.email | default: customer.email | escape }}">
+        </label>
+        <label>
+          Bust / Waist / Hips (cm) <b aria-hidden="true">*</b>
+          <input type="text" name="contact[Measurements]" required pattern=".*\S.*" placeholder="e.g. 56 / 52 / 60"
+            value="{{ form.Measurements | escape }}">
+        </label>
+        <label>
+          Notes
+          <textarea name="contact[body]" rows="2" placeholder="Any special requests (dress length, sleeves, etc.)">{{ form.body | escape }}</textarea>
+        </label>
+        <button type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 2 2 10l8 4 4 8zM10 14 22 2"/>
+          </svg>
+          Send Request
+        </button>
+      {% endif %}
+    </div>
+  </details>
+{% endform %}
+
+{% stylesheet %}
+  .custom-dress:has(details[open]) + .buy-buttons-block,
+  .shopify-section:has(.custom-dress details[open]) sticky-add-to-cart {
+    display: none !important;
+  }
+
+  .custom-dress {
+    --wine: #94082b;
+    width: 100%;
+    background: #fcf3f4;
+    border: 1px solid #f1d6db;
+    border-radius: 10px;
+    color: #26191c;
+    font-size: 14px;
+    container-type: inline-size;
+  }
+
+  .custom-dress summary {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 12px 16px;
+    color: var(--wine);
+    cursor: pointer;
+  }
+
+  .custom-dress summary::-webkit-details-marker { display: none; }
+  .custom-dress strong { font: italic bold 19px Georgia, serif; }
+  .custom-dress small { font-style: italic; color: #46363b; }
+  .custom-dress summary span {
+    width: 10px;
+    height: 10px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .custom-dress details[open] summary span { transform: rotate(225deg); }
+
+  @container (max-width: 440px) {
+    .custom-dress summary { grid-template-columns: auto 1fr auto; }
+    .custom-dress small { grid-area: 2 / 1 / 3 / -1; }
+  }
+
+  .custom-dress__fields {
+    display: grid;
+    gap: 12px;
+    padding: 12px 18px 18px;
+    border-top: 1px solid #f1d6db;
+  }
+  .custom-dress label { font-weight: 600; }
+  .custom-dress b { color: var(--wine); }
+  .custom-dress input:not([type="hidden"]), .custom-dress textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 9px 12px;
+    background: white;
+    border: 1px solid #dec8ce;
+    border-radius: 6px;
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+  }
+  .custom-dress button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--wine);
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    min-height: 44px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .custom-dress button:hover { background: #750621; }
+{% endstylesheet %}

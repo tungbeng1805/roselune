@@ -36,6 +36,10 @@
   endif
 %}
 
+{% if request.page_type == 'product' and section.id contains '__main' and product != blank and product.gift_card? == false %}
+  {% render 'custom-dress-request', product: product, block_id: block.id %}
+{% endif %}
+
 <span
   class="buy-buttons-block buy-buttons-block--{{ block.id }}"
   {% if block_settings.text_color != blank %}
