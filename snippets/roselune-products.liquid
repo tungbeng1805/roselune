@@ -14,8 +14,28 @@
   endcapture
 %}
 {% if items != blank %}
+  {% liquid
+    capture order_keys
+      for entry in items
+        assign priority = entry.metafields.custom.oder.value
+        if priority == blank
+          echo '1'
+        else
+          # Offset signed integers and pad to preserve numeric order when sorting strings.
+          assign rank = priority | plus: 10000000000000000 | prepend: '00000000000000000' | slice: -17, 17
+          echo '0' | append: rank
+        endif
+        # Use the source position to break ties and preserve unranked product order.
+        assign position = forloop.index0 | prepend: '000' | slice: -3, 3
+        echo ':' | append: position | append: ','
+      endfor
+    endcapture
+    assign sorted_keys = order_keys | split: ',' | sort
+  %}
   {% capture cards %}
-    {% for item in items limit: s.limit %}
+    {% for key in sorted_keys limit: s.limit %}
+      {% assign product_index = key | split: ':' | last | plus: 0 %}
+      {% assign item = items[product_index] %}
       <li>{% render 'roselune-product-card', item: item, s: s, sizes: sizes %}</li>
     {% endfor %}
   {% endcapture %}
