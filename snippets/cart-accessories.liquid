@@ -13,7 +13,7 @@
       assign colors = colors | append: color | append: '|'
     endunless
   endfor
-  assign colors = colors | split: '|'
+  assign colors = colors | remove_first: '|' | split: '|'
   assign seen = '|'
 -%}
 {% for color in colors %}
@@ -54,17 +54,19 @@
           assign price = selected.final_line_price | default: match.price
         %}
         <label class="cart-accessory">
-          {% if match.featured_image %}
-            {{ match.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}
-          {% endif %}
-          <span>{{ accessory.title | escape }}{% if selected.quantity > 1 %} × {{ selected.quantity }}{% endif %}</span>
-          <span>
+          <span class="cart-accessory__tile">
+            {% if match.featured_image %}
+              {{ match.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}
+            {% endif %}
             <input type="checkbox" data-accessory-id="{{ match.id }}"
               {% if selected %}checked{% endif %}
               {% if line_count == 1 %}data-line-key="{{ selected.key | escape }}"{% endif %}
               {% if line_count > 1 %}disabled{% elsif selected == blank and match.available == false %}disabled{% endif %}
             >
-            {{ price | money }}
+          </span>
+          <span>
+            {{ accessory.title | escape }}{% if selected.quantity > 1 %} × {{ selected.quantity }}{% endif %}
+            <span class="cart-accessory__price">{{ price | money_without_trailing_zeros }}</span>
           </span>
           {% if line_count > 1 %}
             <small>Remove individual items above</small>
@@ -78,7 +80,7 @@
   {% assign cards = cards | strip %}
   {% if cards != blank %}
     <fieldset class="cart-accessories" data-error="{{ 'content.errors' | t | escape }}">
-      <legend>Complete your look — {{ color | escape }}</legend>
+      <legend>Complete your look{% if colors.size > 1 %} — {{ color | escape }}{% endif %}</legend>
       <div class="cart-accessories__track">{{ cards }}</div>
       <div role="alert"></div>
     </fieldset>
