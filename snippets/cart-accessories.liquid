@@ -1,0 +1,86 @@
+{%- liquid
+  assign colors = '|'
+  for dress in cart.items
+    if dress.product.metafields.custom.compatible_accessories.value == blank
+      continue
+    endif
+    capture color
+      render 'cart-line-color', item: dress
+    endcapture
+    assign color = color | strip
+    assign token = '|' | append: color | append: '|'
+    unless color == blank or colors contains token
+      assign colors = colors | append: color | append: '|'
+    endunless
+  endfor
+  assign colors = colors | split: '|'
+  assign seen = '|'
+-%}
+{% for color in colors %}
+  {% if color == blank %}{% continue %}{% endif %}
+  {% assign target = color | downcase %}
+  {% capture cards %}
+    {% for dress in cart.items %}
+      {% capture dress_color %}{% render 'cart-line-color', item: dress %}{% endcapture %}
+      {% assign dress_color = dress_color | strip | downcase %}
+      {% if dress_color != target %}{% continue %}{% endif %}
+      {% for accessory in dress.product.metafields.custom.compatible_accessories.value %}
+        {% liquid
+          assign option_name = accessory.options.first | downcase | strip
+          if accessory.options.size != 1 or option_name != 'color' or accessory.metafields.custom.accessory_code.value == blank
+            continue
+          endif
+          assign match = nil
+          for candidate in accessory.variants
+            assign shade = candidate.option1 | strip | downcase
+            if shade == target
+              assign match = candidate
+              break
+            endif
+          endfor
+          assign token = '|' | append: match.id | append: '|'
+          if match == nil or seen contains token
+            continue
+          endif
+          assign seen = seen | append: match.id | append: '|'
+          assign selected = nil
+          assign line_count = 0
+          for line in cart.items
+            if line.variant.id == match.id
+              assign selected = line
+              assign line_count = line_count | plus: 1
+            endif
+          endfor
+          assign price = selected.final_line_price | default: match.price
+        %}
+        <label class="cart-accessory">
+          {% if match.featured_image %}
+            {{ match.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}
+          {% endif %}
+          <span>{{ accessory.title | escape }}{% if selected.quantity > 1 %} × {{ selected.quantity }}{% endif %}</span>
+          <span>
+            <input type="checkbox" data-accessory-id="{{ match.id }}"
+              {% if selected %}checked{% endif %}
+              {% if line_count == 1 %}data-line-key="{{ selected.key | escape }}"{% endif %}
+              {% if line_count > 1 %}disabled{% elsif selected == blank and match.available == false %}disabled{% endif %}
+            >
+            {{ price | money }}
+          </span>
+          {% if line_count > 1 %}
+            <small>Remove individual items above</small>
+          {% elsif selected == blank and match.available == false %}
+            <small>{{ 'blocks.sold_out' | t }}</small>
+          {% endif %}
+        </label>
+      {% endfor %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign cards = cards | strip %}
+  {% if cards != blank %}
+    <fieldset class="cart-accessories" data-error="{{ 'content.errors' | t | escape }}">
+      <legend>Complete your look — {{ color | escape }}</legend>
+      <div class="cart-accessories__track">{{ cards }}</div>
+      <div role="alert"></div>
+    </fieldset>
+  {% endif %}
+{% endfor %}

@@ -4,6 +4,7 @@
   Renders the cart products list or empty cart state.
 
   @param {boolean} [force_empty] - Force render empty cart state
+  @param {string} [accessories] - Drawer controls for matching accessory lines
   @param {block} [block] - The block object providing settings and editor attributes.
   @param {string} [context] - Render context — pass `'drawer'` when rendered inside the cart drawer to enable drawer-specific styles.
 
@@ -146,7 +147,27 @@
 
           <tbody role="rowgroup">
             {% for item in cart.items %}
+              {% liquid
+                assign managed_key = 'data-line-key="' | append: item.key | append: '"'
+                assign line_image = item.image
+                if context == 'drawer' and item.product.metafields.custom.compatible_accessories.value != blank
+                  capture preview_key
+                    render 'cart-accessory-preview', dress: item
+                  endcapture
+                  assign preview_key = preview_key | strip
+                  if preview_key != blank
+                    for entry in item.product.metafields.custom.accessory_previews.value
+                      assign entry_key = entry.color.value | strip | downcase | append: ':' | append: entry.combination_key.value
+                      if entry_key == preview_key and entry.preview_image.value != blank
+                        assign line_image = entry.preview_image.value
+                        break
+                      endif
+                    endfor
+                  endif
+                endif
+              %}
               <tr
+                {% if accessories contains managed_key %}data-managed-accessory{% endif %}
                 id="CartItem-{{ item.key }}"
                 role="row"
                 class="cart-items__table-row{% if item.parent_relationship.parent != null %} cart-items__nested-line{% endif %}{% if context == 'drawer' %}{% unless item.unit_price_measurement %} cart-items__table-row--full-width-variants{% endunless %}{% endif %}"
@@ -159,7 +180,7 @@
                   role="cell"
                   headers="productImage"
                 >
-                  {% if item.image -%}
+                  {% if line_image -%}
                     {% liquid
                       assign ratio = 1
                       assign border_opacity = settings.cart_thumbnail_border_opacity | divided_by: 100.0
@@ -171,7 +192,7 @@
                       if block_settings.image_ratio == 'portrait'
                         assign ratio = 0.8
                       elsif block_settings.image_ratio == 'adapt'
-                        assign ratio = item.image.aspect_ratio
+                        assign ratio = line_image.aspect_ratio
                       endif
                     %}
                     <a
@@ -180,7 +201,7 @@
                       style="--ratio:{{ ratio }};"
                     >
                       {%- liquid
-                        echo item.image | image_url: width: 250 | image_tag: class: 'cart-items__media-image border-style', style: border_override
+                        echo line_image | image_url: width: 250 | image_tag: class: 'cart-items__media-image border-style', style: border_override
                       -%}
                     </a>
                   {%- endif %}

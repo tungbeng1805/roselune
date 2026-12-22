@@ -1,0 +1,12 @@
+{% doc %}
+  @param {line_item} item - Cart line with a Color option
+{% enddoc %}
+{%- liquid
+  for option in item.options_with_values
+    assign name = option.name | downcase | strip
+    if name == 'color'
+      echo option.value | strip
+      break
+    endif
+  endfor
+-%}

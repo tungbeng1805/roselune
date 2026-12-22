@@ -1,0 +1,36 @@
+{% doc %}
+  Returns the color and sorted combination key for a dress.
+  @param {line_item} dress - Dress cart line
+{% enddoc %}
+{%- liquid
+  capture color
+    render 'cart-line-color', item: dress
+  endcapture
+  assign color = color | strip | downcase
+  if color != blank
+    assign codes = ''
+    for accessory in dress.product.metafields.custom.compatible_accessories.value
+      assign code = accessory.metafields.custom.accessory_code.value
+      if code == blank
+        continue
+      endif
+      for line in cart.items
+        if line.product.id != accessory.id
+          continue
+        endif
+        capture line_color
+          render 'cart-line-color', item: line
+        endcapture
+        assign line_color = line_color | strip | downcase
+        if line_color == color
+          assign codes = codes | append: code | append: ','
+          break
+        endif
+      endfor
+    endfor
+    if codes != blank
+      assign combination = codes | split: ',' | uniq | sort | join: '+'
+      echo color | append: ':' | append: combination
+    endif
+  endif
+-%}
