@@ -15,8 +15,8 @@ Trong Cart Drawer, ẩn nhóm nút thanh toán nhanh của Shopify để bỏ n�
 
 ## Cách chọn phụ kiện theo màu
 
-1. Với mỗi dòng váy, đọc option `Color` theo tên, bất kể vị trí so với `Size`. Các size cùng mẫu và cùng màu dùng chung ảnh phối.
-2. Lấy danh sách `custom.compatible_accessories` của từng váy. Phụ kiện, kể cả giày, chỉ có một option là `Color`. Mỗi variant cần có ảnh riêng.
+1. Với mỗi dòng váy, đọc option màu theo tên, bất kể vị trí so với `Size`. Theme nhận cả `Color` và `Color Custom` trong danh sách option của variant. Các size cùng mẫu và cùng màu dùng chung ảnh phối.
+2. Lấy danh sách `custom.compatible_accessories` của từng váy. Phụ kiện, kể cả giày, chỉ có một option màu. Bag hiện dùng `Color Custom`. Mỗi variant cần có ảnh riêng.
 3. Tìm variant có màu trùng với váy sau khi bỏ khoảng trắng hai đầu và chuyển về chữ thường. `Red` và `Burgundy` là hai màu khác nhau. Bỏ qua phụ kiện thiếu mã, sai cấu trúc option hoặc thiếu variant đúng màu.
 4. Gộp gợi ý theo màu và loại trùng theo **variant ID**. Hai váy Burgundy cùng tương thích với một túi Burgundy chỉ hiện một thẻ túi. Chọn một lần thêm một túi và cập nhật ảnh cả hai váy. Váy White có nhóm riêng và không dùng túi Burgundy để tra ảnh.
 
@@ -53,7 +53,7 @@ Sau mỗi thay đổi, lấy giỏ Shopify làm nguồn dữ liệu để cập 
 
 Metaobject type: `accessory_preview` (Accessory Preview).
 - `name`: single line text, tên quản trị.
-- `color`: single line text, cần thêm trong Admin và điền cho cả entry cũ.
+- `color`: single line text, điền đúng màu variant cho từng entry, kể cả entry cũ.
 - `combination_key`: single line text.
 - `preview_image`: file reference, image.
 - Entry phải Active nếu bật publishable status.
@@ -64,12 +64,12 @@ Accessory Code chỉ điền trên phụ kiện, ví dụ `bag`, `crown`, `neckl
 
 | Trường trên Product | Rosabelle Princess Dress | Bag |
 |---|---|---|
-| Option của variant | `Color = Burgundy`, `Size = 1` | Chỉ `Color = Burgundy` |
+| Option của variant | `Color = Burgundy`, `Size = 1` | `Color Custom = Burgundy` hoặc `Color = Burgundy` |
 | Accessory Code | Để trống | `bag` |
 | Compatible Accessories | Chọn sản phẩm Bag | Để trống |
 | Accessory Previews | Chọn entry ảnh phối ở bước 3 | Để trống |
 
-1. Tạo Bag có giá, còn hàng, hiển thị trên Online Store và gán ảnh túi cho variant Burgundy. Dùng option `Color` ngay cả khi chỉ thử một màu. Metafield `Color Custom` không thay thế option này.
+1. Tạo Bag có giá, còn hàng, hiển thị trên Online Store và gán ảnh túi cho variant Burgundy. Dùng option `Color` hoặc `Color Custom` ngay cả khi chỉ thử một màu. Theme đọc option của variant, không đọc Product metafield cùng tên.
 2. Trên váy, chọn Bag trong Compatible Accessories và lưu. Có thể để trống Accessory Previews để thử trước. Thêm váy Burgundy vào giỏ, kiểm tra thẻ Bag, tích và bỏ tích để kiểm tra số món và tổng tiền. Ảnh váy vẫn là ảnh gốc.
 3. Tạo một entry `accessory_preview` với `name = Rosabelle Burgundy Bag`, `color = Burgundy`, `combination_key = bag` và `preview_image` là ảnh váy phối túi. Gắn entry vào Accessory Previews của váy và lưu. Tích Bag để kiểm tra thumbnail đổi sang ảnh phối, bỏ tích để kiểm tra ảnh gốc.
 4. Khi thử đủ ba thẻ, tạo thêm Tiara (mã `crown`) và Shoes (mã `shoes`) rồi chọn cả ba sản phẩm trên váy theo thứ tự muốn hiển thị. Bổ sung các ảnh phối còn lại theo bảng dưới.
@@ -101,7 +101,26 @@ Với từng dòng váy, lấy mã các phụ kiện tương thích, cùng màu 
 
 ## Kiểm tra trên theme preview
 
-Đã thử logic với dữ liệu giả lập và kiểm tra bố cục thẻ ở các chiều rộng 272, 327, 375 và 430 px. Chưa xác minh trên Shopify với dữ liệu thật. Chưa chỉnh Shopify Admin hoặc deploy.
+### Kết quả kiểm tra ngày 23/12/2026
+
+**Nguyên nhân Bag không hiện:** Rosabelle Princess Dress dùng option `Color`, còn Bag dùng `Color Custom`. Bộ lọc cũ chỉ nhận `Color` nên bỏ qua Bag trước khi tìm variant. Theme đã hỗ trợ cả hai tên khi tạo thẻ gợi ý và khi đọc màu dòng phụ kiện để tra ảnh phối. Có thể giữ nguyên tên option hiện tại trong Admin.
+
+| Phạm vi | Kết quả |
+|---|---|
+| HTML drawer trên theme dev | Đúng variant Bag cho cả 6 màu Burgundy, Baby Blue, Baby Pink, Purple, Red và Champagne. |
+| Cart API trong giỏ thử riêng | Đã thêm và xóa Bag Burgundy theo khóa dòng. Khi có cả váy Burgundy và Baby Blue, thêm Bag Baby Blue chỉ đổi thumbnail của váy Baby Blue. |
+| Bố cục với dữ liệu giả lập | Đã kiểm tra ở chiều rộng 272, 327, 375 và 430 px. |
+
+### Việc còn lại trong Shopify Admin
+
+- [ ] Gán ảnh gốc theo màu cho váy. Tại thời điểm kiểm tra, cả 66 variant chưa có ảnh riêng, khiến Baby Blue dùng chung ảnh mặc định với Burgundy. Có thể dùng chung một ảnh cho 11 size của mỗi màu.
+- [ ] Thay `preview_image` của hai entry Burgundy và Baby Blue bằng ảnh **váy phối túi** đúng màu. Hai entry đang dùng ảnh túi riêng. Theme thay toàn bộ thumbnail bằng file đã chọn, không tự ghép hai ảnh.
+- [ ] Chuyển entry Baby Blue đang Draft sang Active và kiểm tra trạng thái Burgundy. Thiếu entry ảnh phối không ngăn thẻ Bag xuất hiện.
+- [ ] Tạo và liên kết thêm entry cho bốn màu còn lại nếu cần đổi ảnh đủ sáu màu. Mỗi màu dùng cùng `combination_key = bag`.
+
+### Kiểm tra tiếp sau khi cập nhật dữ liệu
+
+Chưa chỉnh Shopify Admin, kiểm tra checkout thực tế hoặc deploy production.
 
 - Kiểm tra thumbnail vẫn nhỏ, thẻ nằm ngay dưới danh sách, nhấn vào ảnh hoặc tên đều đổi lựa chọn. Drawer chỉ còn nút Check out trong khu vực thanh toán.
 - Thêm váy đỏ, kiểm tra ảnh và giá của 3 variant đỏ. Chọn từng tổ hợp, bỏ chọn, tải lại trang và kiểm tra subtotal, cart count và checkout.

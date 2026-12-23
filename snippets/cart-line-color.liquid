@@ -4,7 +4,7 @@
 {%- liquid
   for option in item.options_with_values
     assign name = option.name | downcase | strip
-    if name == 'color'
+    if name == 'color' or name == 'color custom'
       echo option.value | strip
       break
     endif

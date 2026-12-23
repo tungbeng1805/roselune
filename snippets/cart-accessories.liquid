@@ -27,9 +27,12 @@
       {% for accessory in dress.product.metafields.custom.compatible_accessories.value %}
         {% liquid
           assign option_name = accessory.options.first | downcase | strip
-          if accessory.options.size != 1 or option_name != 'color' or accessory.metafields.custom.accessory_code.value == blank
+          if accessory.options.size != 1 or accessory.metafields.custom.accessory_code.value == blank
             continue
           endif
+          unless option_name == 'color' or option_name == 'color custom'
+            continue
+          endunless
           assign match = nil
           for candidate in accessory.variants
             assign shade = candidate.option1 | strip | downcase
