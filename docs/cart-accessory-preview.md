@@ -60,6 +60,20 @@ Metaobject type: `accessory_preview` (Accessory Preview).
 
 Accessory Code chỉ điền trên phụ kiện, ví dụ `bag`, `crown`, `necklace`, `gloves`. Mã duy nhất, viết thường, không khoảng trắng hoặc dấu +. Váy để trống. Compatible Accessories và Accessory Previews chỉ cấu hình trên váy. Kiểm tra tên/key thực tế trước khi code; không hardcode ID hoặc URL ảnh.
 
+### Thử nhanh với Rosabelle Princess Dress và một túi
+
+| Trường trên Product | Rosabelle Princess Dress | Bag |
+|---|---|---|
+| Option của variant | `Color = Burgundy`, `Size = 1` | Chỉ `Color = Burgundy` |
+| Accessory Code | Để trống | `bag` |
+| Compatible Accessories | Chọn sản phẩm Bag | Để trống |
+| Accessory Previews | Chọn entry ảnh phối ở bước 3 | Để trống |
+
+1. Tạo Bag có giá, còn hàng, hiển thị trên Online Store và gán ảnh túi cho variant Burgundy. Dùng option `Color` ngay cả khi chỉ thử một màu. Metafield `Color Custom` không thay thế option này.
+2. Trên váy, chọn Bag trong Compatible Accessories và lưu. Có thể để trống Accessory Previews để thử trước. Thêm váy Burgundy vào giỏ, kiểm tra thẻ Bag, tích và bỏ tích để kiểm tra số món và tổng tiền. Ảnh váy vẫn là ảnh gốc.
+3. Tạo một entry `accessory_preview` với `name = Rosabelle Burgundy Bag`, `color = Burgundy`, `combination_key = bag` và `preview_image` là ảnh váy phối túi. Gắn entry vào Accessory Previews của váy và lưu. Tích Bag để kiểm tra thumbnail đổi sang ảnh phối, bỏ tích để kiểm tra ảnh gốc.
+4. Khi thử đủ ba thẻ, tạo thêm Tiara (mã `crown`) và Shoes (mã `shoes`) rồi chọn cả ba sản phẩm trên váy theo thứ tự muốn hiển thị. Bổ sung các ảnh phối còn lại theo bảng dưới.
+
 ## Ảnh phối
 
 Với mỗi mẫu váy và mỗi màu, tạo 7 entry cho 3 phụ kiện có mã bag, crown, shoes.
